@@ -1,0 +1,99 @@
+{
+  "_notes": "trick requirements keyed by GoalData asset leaf. Current parks include route requirements. Later parks still need route review before registration.",
+  "warehouse_BigRail": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "hanger_gap_nosegrind": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "hanger_collect_secret_tape": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "school_heelflip_kicker": [
+    [
+      "Flip Tricks"
+    ]
+  ],
+  "school2_gap_kickflip": [
+    [
+      "Flip Tricks"
+    ]
+  ],
+  "school_grind_tables": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "school2_gap_rails": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "Mall_gap_Slide_CoffeeGrind": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "Mall_gap_AirWalk_FlylingLeap": [
+    [
+      "Grab Tricks"
+    ]
+  ],
+  "streets_gap_fountain": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "nyc_gap_grindrails": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "Donwhill_Gap_HazardGap": [
+    [
+      "Grab Tricks"
+    ]
+  ],
+  "nyc_gap_joeys": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "philly_goal_bluntside": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "philly_goal_liptrick": [
+    [
+      "Lip Tricks",
+      "Grind Tricks"
+    ]
+  ],
+  "venice_gap_tailslide": [
+    [
+      "Grind Tricks"
+    ]
+  ],
+  "Donwhill_Gaps_Hydrophobic": [
+    [
+      "Grab Tricks"
+    ]
+  ],
+  "school_wallride_beells": [
+    [
+      "Wallrides"
+    ]
+  ],
+  "school2_wallride_bells": [
+    [
+      "Wallrides"
+    ]
+  ]
+}

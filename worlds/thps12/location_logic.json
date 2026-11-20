@@ -1,0 +1,1919 @@
+{
+  "_instructions": {
+    "TODO": null,
+    "no_requirement": [],
+    "one_requirement": ["Grind Tricks"],
+    "either_requirement": ["Grind Tricks", "Lip Tricks"],
+    "all_requirements": { "all": ["Grind Tricks", "Manual Tricks"] },
+    "mixed_requirements": {
+      "all": ["Manual Tricks"],
+      "any": ["Grind Tricks", "Lip Tricks"]
+    },
+    "nested_requirements": {
+      "all": [
+        "Manual Tricks",
+        {
+          "any": ["Grind Tricks", { "all": ["Reverts", "Grab Tricks"] }]
+        }
+      ]
+    },
+    "two_of_three": {
+      "any": ["Flip Tricks", "Grab Tricks", "Grind Tricks"],
+      "count": 2
+    },
+    "stat_budget": { "item": "Stat Point", "count": 3 },
+    "stat_targets": { "stats": { "Speed": 5, "Ollie": 4 } },
+    "required_goal": { "goal_id": 7 },
+    "allowed_tricks": [
+      "Flip Tricks",
+      "Grab Tricks",
+      "Grind Tricks",
+      "Manual Tricks",
+      "Lip Tricks",
+      "Reverts",
+      "Special Tricks",
+      "Wallrides"
+    ],
+    "note": "Use null to keep the existing draft rule. Use [] for no additional requirement. Arrays are OR. Objects can combine all/any and goal references. Park access and each mission's own unlock are automatic.",
+    "layouts": "Edit Street, Park and Vert stat placements separately. Each seed uses only its assigned skater's layout for the shared AP check.",
+    "goal_ids": "Read-only numbers below identify same-park mission unlocks, as in THPS3. They refer to received unlock items, not completed checks.",
+    "import": "This packaged file loads automatically. To import another edited copy: python tools/import_logic.py file.json. Repackage the AP world and generate a new seed."
+  },
+  "_goal_ids": {
+    "warehouse": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Smash 5 Boxes",
+      "7": "Secret Tape",
+      "8": "50-50 the Big Rail Gap",
+      "9": "Ollie a Channel Gap",
+      "10": "Collect 5 Hydrants"
+    },
+    "school": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Textbooks",
+      "7": "Grind 5 Tables",
+      "8": "Wallride 5 Bells",
+      "9": "Heelflip the Kicker Gap",
+      "10": "Secret Tape"
+    },
+    "mall": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Toy Robots",
+      "7": "Destroy 5 Directories",
+      "8": "Nose Grind the Coffee Grind Gap",
+      "9": "AirWalk the Flying Leap Gap",
+      "10": "Secret Tape"
+    },
+    "skate_park": {
+      "1": "Bronze Medal",
+      "2": "Silver Medal",
+      "3": "Gold Medal"
+    },
+    "downtown": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Popcorn Buckets",
+      "7": "Break 5 \"No Skating\" Signs",
+      "8": "Secret Tape",
+      "9": "Complete the Rooftop Gaps",
+      "10": "Ollie the Parked Cars"
+    },
+    "downhill_jam": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Open 5 Valves",
+      "6": "Collect S-K-A-T-E",
+      "7": "Collect 5 Hard Hats",
+      "8": "Secret Tape",
+      "9": "Madonna the Huge Water Hazard Gap",
+      "10": "Air Walk the Hydrophobic Gap"
+    },
+    "burnside": {
+      "1": "Bronze Medal",
+      "2": "Silver Medal",
+      "3": "Gold Medal"
+    },
+    "streets": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Wreck 5 Cop Cars",
+      "6": "Collect S-K-A-T-E",
+      "7": "Collect 5 Life Preservers",
+      "8": "Nosegrab the Hubba Gap",
+      "9": "5-0 Around the Fountain",
+      "10": "Secret Tape"
+    },
+    "roswell": {
+      "1": "Bronze Medal",
+      "2": "Silver Medal",
+      "3": "Gold Medal"
+    },
+    "hangar": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Barrel Hunt",
+      "7": "Secret Tape",
+      "8": "Nosegrind Over the Pipe",
+      "9": "Get 3 Hangtime Gaps",
+      "10": "Collect 5 Pilot Wings"
+    },
+    "school_ii": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Hall Passes",
+      "7": "Grind 3 Roll Call Rails",
+      "8": "Kickflip TC's Roof Gap",
+      "9": "Secret Tape",
+      "10": "Wallride 5 Bells"
+    },
+    "marseille": {
+      "1": "Bronze Medal",
+      "2": "Silver Medal",
+      "3": "Gold Medal"
+    },
+    "ny_city": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Subway Cards",
+      "7": "Ollie the Hydrants",
+      "8": "Grind Subway Rails",
+      "9": "50-50 Joey's Sculpture",
+      "10": "Secret Tape"
+    },
+    "venice_beach": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Spray Cans",
+      "7": "Ollie the Magic Bum 5x",
+      "8": "Hit 4 VB Transfers",
+      "9": "Tailslide Venice Ledge",
+      "10": "Secret Tape"
+    },
+    "skatestreet": {
+      "1": "Bronze Medal",
+      "2": "Silver Medal",
+      "3": "Gold Medal"
+    },
+    "philadelphia": {
+      "1": "High Score",
+      "2": "Pro Score",
+      "3": "Sick Score",
+      "4": "High Combo",
+      "5": "Collect S-K-A-T-E",
+      "6": "Collect 5 Liberty Bells",
+      "7": "Drain the Fountain",
+      "8": "Bluntslide the Awning",
+      "9": "Liptrick 4 Skatepark Lips",
+      "10": "Secret Tape"
+    },
+    "bullring": {
+      "1": "Bronze Medal",
+      "2": "Silver Medal",
+      "3": "Gold Medal"
+    },
+    "chopper_drop": {},
+    "skate_heaven": {}
+  },
+  "objectives": {
+    "warehouse": {
+      "High Score": {
+        "any": ["Grind Tricks", "Grab Tricks", "Flip Tricks", "Lip Tricks"]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "any": [
+          { "all": ["Reverts"], "any": ["Flip Tricks", "Grab Tricks"] },
+          {
+            "all": ["Manual Tricks"],
+            "any": ["Grind Tricks", "Flip Tricks", "Grab Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Smash 5 Boxes": [],
+      "Secret Tape": [],
+      "50-50 the Big Rail Gap": "Grind Tricks",
+      "Ollie a Channel Gap": [],
+      "Collect 5 Hydrants": []
+    },
+    "school": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "any": [
+          { "all": ["Reverts"], "any": ["Flip Tricks", "Grab Tricks"] },
+          {
+            "all": ["Manual Tricks"],
+            "any": ["Grind Tricks", "Flip Tricks", "Grab Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Textbooks": [],
+      "Grind 5 Tables": "Grind Tricks",
+      "Wallride 5 Bells": "Wallrides",
+      "Heelflip the Kicker Gap": "Flip Tricks",
+      "Secret Tape": []
+    },
+    "mall": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Toy Robots": [],
+      "Destroy 5 Directories": [],
+      "Nose Grind the Coffee Grind Gap": "Grind Tricks",
+      "AirWalk the Flying Leap Gap": "Grab Tricks",
+      "Secret Tape": "Grind Tricks"
+    },
+    "skate_park": {
+      "Bronze Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Silver Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Gold Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      }
+    },
+    "downtown": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Popcorn Buckets": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Break 5 \"No Skating\" Signs": [],
+      "Secret Tape": {
+        "any": [
+          { "all": ["Wallrides", "Grind Tricks"] },
+          { "stats": { "Speed": 8, "Ollie": 4 } }
+        ]
+      },
+      "Complete the Rooftop Gaps": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Ollie the Parked Cars": []
+    },
+    "downhill_jam": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Open 5 Valves": "Grind Tricks",
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Hard Hats": [],
+      "Secret Tape": { "all": ["Grind Tricks", "Wallrides"] },
+      "Madonna the Huge Water Hazard Gap": "Grab Tricks",
+      "Air Walk the Hydrophobic Gap": {
+        "all": ["Grab Tricks", { "stats": { "Speed": 5, "Ollie": 4 } }]
+      }
+    },
+    "burnside": {
+      "Bronze Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Silver Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Gold Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      }
+    },
+    "streets": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Wreck 5 Cop Cars": [],
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Life Preservers": [],
+      "Nosegrab the Hubba Gap": {
+        "all": ["Grab Tricks"],
+        "stats": { "Speed": 6, "Ollie": 4 }
+      },
+      "5-0 Around the Fountain": "Grind Tricks",
+      "Secret Tape": { "stats": { "Speed": 5, "Ollie": 4 } }
+    },
+    "roswell": {
+      "Bronze Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Silver Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Gold Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      }
+    },
+    "hangar": {
+      "High Score": {
+        "any": ["Grind Tricks", "Grab Tricks", "Flip Tricks", "Lip Tricks"]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "any": [
+          { "all": ["Reverts"], "any": ["Flip Tricks", "Grab Tricks"] },
+          {
+            "all": ["Manual Tricks"],
+            "any": ["Grind Tricks", "Flip Tricks", "Grab Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Barrel Hunt": [],
+      "Secret Tape": "Grind Tricks",
+      "Nosegrind Over the Pipe": "Grind Tricks",
+      "Get 3 Hangtime Gaps": [],
+      "Collect 5 Pilot Wings": []
+    },
+    "school_ii": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "any": [
+          { "all": ["Reverts"], "any": ["Flip Tricks", "Grab Tricks"] },
+          {
+            "all": ["Manual Tricks"],
+            "any": ["Grind Tricks", "Flip Tricks", "Grab Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Hall Passes": [],
+      "Grind 3 Roll Call Rails": "Grind Tricks",
+      "Kickflip TC's Roof Gap": "Flip Tricks",
+      "Secret Tape": [],
+      "Wallride 5 Bells": "Wallrides"
+    },
+    "marseille": {
+      "Bronze Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Silver Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Gold Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      }
+    },
+    "ny_city": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Subway Cards": [],
+      "Ollie the Hydrants": [],
+      "Grind Subway Rails": "Grind Tricks",
+      "50-50 Joey's Sculpture": "Grind Tricks",
+      "Secret Tape": "Grind Tricks"
+    },
+    "venice_beach": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Spray Cans": [],
+      "Ollie the Magic Bum 5x": [],
+      "Hit 4 VB Transfers": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Tailslide Venice Ledge": "Grind Tricks",
+      "Secret Tape": { "stats": { "Speed": 8, "Ollie": 4 } }
+    },
+    "skatestreet": {
+      "Bronze Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Silver Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Gold Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      }
+    },
+    "philadelphia": {
+      "High Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Pro Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Sick Score": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "High Combo": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Collect S-K-A-T-E": [],
+      "Collect 5 Liberty Bells": [],
+      "Drain the Fountain": {
+        "any": ["Grind Tricks", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Bluntslide the Awning": "Grind Tricks",
+      "Liptrick 4 Skatepark Lips": { "all": ["Lip Tricks", "Grind Tricks"] },
+      "Secret Tape": "Grind Tricks"
+    },
+    "bullring": {
+      "Bronze Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Silver Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      },
+      "Gold Medal": {
+        "all": ["Manual Tricks"],
+        "any": [
+          "Grind Tricks",
+          {
+            "all": ["Reverts"],
+            "any": ["Grab Tricks", "Lip Tricks", "Flip Tricks"]
+          }
+        ]
+      }
+    },
+    "chopper_drop": {},
+    "skate_heaven": {}
+  },
+  "gaps": {
+    "warehouse": {
+      "Big Rail": "Grind Tricks",
+      "Channel Gap": [],
+      "Deck 2 Rail": "Grind Tricks",
+      "Face Plant": "Wallrides",
+      "High Rail": "Grind Tricks",
+      "Holy Shi...": "Grind Tricks",
+      "Kicker 2 Ledge": [],
+      "Kicker Gap": [],
+      "Monster Grind": "Grind Tricks",
+      "Over The Pipe": [],
+      "Secret Room": [],
+      "Taxi 2 Ledge": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 5, "Ollie": 4 }
+      },
+      "Taxi Gap": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Transfer": [],
+      "Transition Grind": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 5, "Ollie": 4 }
+      }
+    },
+    "school": {
+      "Across The Gym": "Manual Tricks",
+      "Perfectly Balanced": "Grind Tricks",
+      "Ditchin Class": [],
+      "Down The Awning": "Manual Tricks",
+      "Downhill Manual": "Manual Tricks",
+      "Dumpster Rail Gap": "Grind Tricks",
+      "Funbox To Rail Transfer": "Grind Tricks",
+      "Funbox To Table Transfer": "Grind Tricks",
+      "Garbage Ollie": [],
+      "Gigantic Rail": "Grind Tricks",
+      "Gimme Gap": "Grind Tricks",
+      "Hall Pass Gap": "Grind Tricks",
+      "All-Access Gap": "Grind Tricks",
+      "Huge Rail": "Grind Tricks",
+      "Kicker Gap": [],
+      "Long Ass Rail": "Grind Tricks",
+      "Mini Gap": [],
+      "Over A Footbridge": [],
+      "Over the Air Conditioner": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Park Gap": [],
+      "Planter Gap": [],
+      "Playground Rail": "Grind Tricks",
+      "Rail To Rail Transfer": "Grind Tricks",
+      "Ridiculous Rail": "Grind Tricks",
+      "Roof Hop": [],
+      "Roof To Awning Gap": [],
+      "Roof To Roof Gap": []
+    },
+    "mall": {
+      "Huge Stair Set Off A Mezzanine": {
+        "any": ["Wallrides", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Across The Light Beam": "Grind Tricks",
+      "Coffee Grind": "Grind Tricks",
+      "For the Whole Atrium": "Grind Tricks",
+      "Fountain Gap": [],
+      "Exit Stage Right": [],
+      "Exit Stage Left": [],
+      "Planter Gap": [],
+      "Rail Combo": "Grind Tricks",
+      "Skater Escalator Gap": [],
+      "The Flying Leap": [],
+      "The Long Rail": "Grind Tricks",
+      "The Short Rail": "Grind Tricks",
+      "Over A Stair Set": [],
+      "Over A Huge Stair Set": {
+        "any": ["Wallrides", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      }
+    },
+    "skate_park": {
+      "Acid Drop": [],
+      "Across The Park": "Manual Tricks",
+      "Around The Bend": "Grind Tricks",
+      "HP Transfer": [],
+      "Light Grind": "Grind Tricks",
+      "Over The Box": [],
+      "Over The Pipe": {
+        "any": ["Wallrides", { "stats": { "Speed": 10, "Ollie": 4 } }]
+      },
+      "Over The Rafters": {
+        "any": ["Wallrides", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Pool 2 Walkway": [],
+      "Pool Hip": [],
+      "Pool Rail Trans": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 8, "Ollie": 4 }
+      },
+      "Rafter Rail": { "all": ["Grind Tricks", "Wallrides"] },
+      "Transfer": [],
+      "Walkway Rail Trans": "Grind Tricks",
+      "Wall Gap": [],
+      "Wall Gap Jr.": [],
+      "Whoop Gap": { "stats": { "Speed": 10, "Ollie": 4 } }
+    },
+    "downtown": {
+      "BS Gap": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "BS Grind": "Grind Tricks",
+      "Big Ass": [],
+      "Billboard Grind": "Grind Tricks",
+      "Box Office Gap": "Manual Tricks",
+      "Burly Deck Gap": { "stats": { "Speed": 5, "Ollie": 4 } },
+      "Car Ollie": [],
+      "Cheesy Deck Gap": [],
+      "Death Grind": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 8, "Ollie": 4 }
+      },
+      "Deck Gap": [],
+      "Dirty Rail": "Grind Tricks",
+      "Glass Gap": [],
+      "Kicker Gap": [],
+      "Kicker 2 Edge": "Grind Tricks",
+      "Kicker 2 Street": [],
+      "Mechanic Gap": "Wallrides",
+      "Rail 2 Rail": "Grind Tricks",
+      "Roof 2 Roof": [],
+      "Secret Tunnel Entrance": [],
+      "Skyway Gap": "Manual Tricks",
+      "Super Skyway Gap": "Manual Tricks",
+      "Sucky Room Gap": [],
+      "T 2 T Gap": [],
+      "Transfer": [],
+      "Truck Gap": [],
+      "Tunnel Gap": [],
+      "Wimpy Gap": []
+    },
+    "downhill_jam": {
+      "100 Feet": [],
+      "125 Feet": [],
+      "25 Feet": [],
+      "50 Feet": [],
+      "75 Feet": [],
+      "Huge Water Hazard": [],
+      "Hydrophobic": { "stats": { "Speed": 5, "Ollie": 4 } },
+      "Neversoft Elec Co": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 7, "Ollie": 4 }
+      },
+      "Pipe Flip": [],
+      "The Downhill Halfpipe": "Grind Tricks",
+      "The Other Downhill Halfpipe": "Grind Tricks"
+    },
+    "burnside": {
+      "Bottom Shelf Lip": "Lip Tricks",
+      "Bridge Gap": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Bridge Grind": "Grind Tricks",
+      "Lippn' The Bridge": "Lip Tricks",
+      "Over Da Pool": [],
+      "Over da Pool Landing": "Manual Tricks",
+      "Rollin' The Hill": "Manual Tricks",
+      "Something in da Eye": "Lip Tricks",
+      "Top Shelf Lip": "Lip Tricks",
+      "Transfer": [],
+      "Triple Rail": "Grind Tricks",
+      "Twinkie Transfer": [],
+      "Vert Wall Gap": []
+    },
+    "streets": {
+      "Acid Drop-In": [],
+      "Around The Fountain": "Grind Tricks",
+      "Backwoods Ledge": "Grind Tricks",
+      "Bendy's Lip": "Grind Tricks",
+      "C Block Gap": { "stats": { "Speed": 10, "Ollie": 4 } },
+      "Down The Spiral": "Grind Tricks",
+      "Fountain Gap": [],
+      "The Gonz Gap": "Grind Tricks",
+      "Handi Gap": [],
+      "Hook Rail": "Grind Tricks",
+      "Hubba Gap": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Hubba Hop": [],
+      "Hubba Ledge": "Grind Tricks",
+      "Ledge Hop": "Grind Tricks",
+      "Lombard Ledge": "Grind Tricks",
+      "Over The Seven": [],
+      "Oversized 8 Set": [],
+      "Pagoda Gap": [],
+      "Planter Gap": [],
+      "Porch Gap": [],
+      "Rail 2 Rail": "Grind Tricks",
+      "Ramp 2 Ramp": [],
+      "Spine Gap": [],
+      "Street Gap": [],
+      "Up The Spiral": "Grind Tricks"
+    },
+    "roswell": {
+      "BHouse Rail": "Grind Tricks",
+      "Channel Gap": [],
+      "Cover Up": "Manual Tricks",
+      "Deck Gap": { "stats": { "Speed": 7, "Ollie": 4 } },
+      "Deck Grind": "Grind Tricks",
+      "Roswell That End's Well": "Manual Tricks",
+      "Grey Grind": "Grind Tricks",
+      "High Deck Gap": { "stats": { "Speed": 10, "Air": 10, "Ollie": 5} },
+      "Low Deck Gap": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Nasty in the Pasty": "Grind Tricks",
+      "Pool Grind": "Grind Tricks",
+      "Roll In Channel Gap": []
+    },
+    "hangar": {
+      "Air Over The Door": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Big Light Hopper": "Grind Tricks",
+      "Chopper Hop": [],
+      "Downwind Lip": "Lip Tricks",
+      "Flyin High": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Halfpipe Grind": "Grind Tricks",
+      "Halfpipe Hangtime": [],
+      "High Steppin'": "Lip Tricks",
+      "Instrumental Landing": "Manual Tricks",
+      "Its Cold Up Here": "Grind Tricks",
+      "Light Corner": "Grind Tricks",
+      "Lil Light Hopper": {
+        "any": ["Grind Tricks", { "stats": { "Speed": 7, "Ollie": 4 } }]
+      },
+      "Rail-Guided Missile": "Grind Tricks",
+      "One Half Pipe Lip": "Lip Tricks",
+      "Raildrop": "Grind Tricks",
+      "Rollin Gap": [],
+      "Skycrane Hangtime": [],
+      "The Other Half Pipe Lip": "Lip Tricks",
+      "Upwind Lip": "Lip Tricks",
+      "Wind Tunnel Back Wall": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Wingtip Hangtime": [],
+      "Wing To Rail": "Grind Tricks"
+    },
+    "school_ii": {
+      "2 Da Roof!!!": [],
+      "2 Wheelin' TC's Roof": "Manual Tricks",
+      "3 Points!!!": "Grind Tricks",
+      "Arch Extension": "Lip Tricks",
+      "Awning Hop": [],
+      "Backboard Dance!": "Grind Tricks",
+      "Balcony 2 Awning!!!": [],
+      "Bank 2 Ledge": "Grind Tricks",
+      "Bendy's Curb": "Grind Tricks",
+      "Bendy's Flat": "Manual Tricks",
+      "Big Rancho Bench Gap": "Grind Tricks",
+      "Carlsbad 11 Set": "Grind Tricks",
+      "Carlsbad Gap": "Grind Tricks",
+      "Crazy Roof Gap!!": [],
+      "And Down The Bank!": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 8, "Ollie": 4 }
+      },
+      "Drop Out Roof Gap!": [],
+      "Flyin' The Flag!": "Grind Tricks",
+      "Gym Rail 2 Rail": "Grind Tricks",
+      "High Dive Extension!!!": {
+        "all": ["Grind Tricks", "Lip Tricks"],
+        "stats": { "Speed": 8, "Ollie": 4 }
+      },
+      "Huge Transfer!!!": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Kicker 2 Hook": {
+        "all": ["Grind Tricks"],
+        "stats": { "Speed": 8, "Ollie": 4 }
+      },
+      "Leap Of Faith!!!": [],
+      "Ledge On Edge": "Manual Tricks",
+      "Lil' Guppy Extension!": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Mad Skeelz Roof Gap!!!": [],
+      "Mid Squid Extension!!": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Roll Call! Nightmare Rail!": "Grind Tricks",
+      "Roll Call! Opunsezmee Rail!": "Grind Tricks",
+      "Over The Wall...": "Grind Tricks",
+      "Overhang Air": {
+        "any": ["Wallrides", { "stats": { "Speed": 6, "Ollie": 4 } }]
+      },
+      "Overhang Stomp!": "Grind Tricks",
+      "Planter On Edge": "Manual Tricks",
+      "Pole 2 Brix!": "Grind Tricks",
+      "Pole Stomp!": "Grind Tricks",
+      "Rack 'Em Up": "Grind Tricks",
+      "Rock The Bells": "Wallrides",
+      "Roll Call! Gonz Rail": "Grind Tricks",
+      "Stage Rail 2 Rail": "Grind Tricks",
+      "Starting Blocks Extension!!!": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Suicidal Roof Gap!!!": [],
+      "TC's Roof Gap": [],
+      "Table Transfer": []
+    },
+    "marseille": {
+      "2 the Box": "Grind Tricks",
+      "And Away!!!": [],
+      "Big Mouth Gap": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Big Ol' Stanky": [],
+      "Boomin' Extension": "Lip Tricks",
+      "Box 2 Box Action": [],
+      "Crossbar Stomp": "Grind Tricks",
+      "Dumpster Pop": [],
+      "Le Dumpster Saut": "Grind Tricks",
+      "Dumpster Stomp": { "all": ["Grind Tricks", "Wallrides"] },
+      "The Hidden 4 Kink": "Grind Tricks",
+      "Freakin' Huge Hip": { "stats": { "Speed": 10, "Ollie": 4 } },
+      "Humptey Humps!!!!": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Kink Clank": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 6, "Ollie": 4 } }]
+      },
+      "Kink Stomp": { "all": ["Grind Tricks", "Wallrides"] },
+      "Knucklin' Futs!!!": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Lamp Stomp": "Grind Tricks",
+      "Ledge 2 Rail": "Grind Tricks",
+      "Over the Crossbar": [],
+      "Over the Lil' 4": [],
+      "Over the Gate": [],
+      "Over the Table": [],
+      "Rail 2 Ledge": "Grind Tricks",
+      "Rail 2 Rail": "Grind Tricks",
+      "Le Rail Saut": "Grind Tricks",
+      "Shorty Dumpster Pop": [],
+      "Shorty Table Pop": [],
+      "Stanky Extension": "Lip Tricks",
+      "Steppin Out": "Manual Tricks",
+      "Table Pop": [],
+      "The Trashman Gap": "Manual Tricks",
+      "U.U.A. Extension": "Lip Tricks",
+      "Up!": [],
+      "Up the Lil' 4": [],
+      "Up!!": [],
+      "Waking the dead": "Manual Tricks",
+      "Wall Crawler": "Wallrides",
+      "Water Up Le Backside": []
+    },
+    "ny_city": {
+      "Across The Pit": { "all": ["Grind Tricks", "Wallrides"] },
+      "Awning Air": [],
+      "Banks Barrier Wallride": { "all": ["Wallrides"], "goal_id": 6 },
+      "Banks Fence Gap": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Banks Road Gap": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Banks Spank": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Bench-Hoppin": "Grind Tricks",
+      "Big Air Out Of The Banks": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Buuurp! Now Go Skate": "Grind Tricks",
+      "Changin Trains": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Corner Cut": [],
+      "Downhill Jam": "Manual Tricks",
+      "Going Down?": { "all": ["Manual Tricks"], "goal_id": 6 },
+      "Grab A Snack And Sit Down": "Grind Tricks",
+      "Jamie's Steps": "Grind Tricks",
+      "Joey's Sculpture": "Grind Tricks",
+      "Kick It": [],
+      "Left Side Pit Rail Stomp": "Grind Tricks",
+      "One Side": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 6, "Ollie": 4 } }],
+        "goal_id": 6
+      },
+      "Over The Banks Barrier": { "goal_id": 6 },
+      "Over The Road": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Park Entrance Gap": "Grind Tricks",
+      "Parking Meter Gap": "Grind Tricks",
+      "Path Less Traveled": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 4 } }]
+      },
+      "Phat Lip": "Lip Tricks",
+      "Pigeon Puddin' Gap": [],
+      "Pillar Air": { "goal_id": 6 },
+      "Pouncer Was Here": [],
+      "Ramp To Park Gap": [],
+      "Ramp To Statue Shorty Gap": [],
+      "Re-Rebar": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Rebar To Rail Gap": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Ride The Rails": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Right Side Pit Rail Stomp": "Grind Tricks",
+      "Rock It Air": [],
+      "Sidewalk Bomb": { "all": ["Grind Tricks"], "goal_id": 6 },
+      "Slam Dunk": { "all": ["Grind Tricks", "Wallrides"], "goal_id": 6 },
+      "Take It To The Bridge": [],
+      "The Bridge": "Manual Tricks",
+      "The Easy Way": "Grind Tricks",
+      "The Hard Way": "Grind Tricks",
+      "Waaaay Up There": "Lip Tricks",
+      "You're Next In Line": "Grind Tricks"
+    },
+    "venice_beach": {
+      "10 Point Landing!": "Grind Tricks",
+      "All The Way...": "Manual Tricks",
+      "And Away!!!": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Bench Trippin!": "Grind Tricks",
+      "Big Double 5 Set": [],
+      "Big Vent Gap": [],
+      "Cake Transfer": [],
+      "Candy Cane Manual": "Manual Tricks",
+      "Canyon Jump": [],
+      "Fatty Transfer": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Fence To Roof": "Grind Tricks",
+      "He Could Go...": "Manual Tricks",
+      "Huge Roof 2 Ramp": { "stats": { "Speed": 10, "Ollie": 4 } },
+      "Ledge 2 Ledge": "Grind Tricks",
+      "Ledge 9 Set": [],
+      "Lil' Vent Gap": [],
+      "Massive 20 Set!": [],
+      "Muska's Gap": [],
+      "Nice Mid Size Roof Gap": [],
+      "On The Fence": "Grind Tricks",
+      "Planter Pop": [],
+      "Ramp 2 Roof": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Roof 2 Ramp": [],
+      "'Round The Horn": "Grind Tricks",
+      "Seaside Handrail": "Grind Tricks",
+      "Shorty Planter Pop": [],
+      "Siiiiiick Roof Gap!!!": [],
+      "Table Pop": [],
+      "The High Wire": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Tight Landing Transfer": [],
+      "Touchdown!!!": "Manual Tricks",
+      "Up!": [],
+      "Up!!": [],
+      "Uphill Canyon Jump": { "stats": { "Speed": 4, "Ollie": 8 } },
+      "VB! Huge Transfer!!!": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "VB! Ledge Transfer": [],
+      "VB! Pit Transfer": [],
+      "VB! Skinny Transfer": [],
+      "The Venice Ledge": "Grind Tricks",
+      "Vent 2 Roof Gap": [],
+      "Wee Lil' Roof Gap": [],
+      "West Side Transfer": []
+    },
+    "skatestreet": {
+      "Big Air Railing Grind": "Grind Tricks",
+      "Bowl Envy": "Lip Tricks",
+      "Bowl Lip": "Lip Tricks",
+      "Bowl To HP": [],
+      "Bullet Bowl Hop": [],
+      "Circle The Pool": "Grind Tricks",
+      "Cut The Corner": [],
+      "Daaaaay Tripper": "Grind Tricks",
+      "Extension Transfer": "Grind Tricks",
+      "Funbox Slap": "Grind Tricks",
+      "Funbox Wheelie": "Manual Tricks",
+      "Gimme Gap Redux": [],
+      "Gully Lip": "Lip Tricks",
+      "HP Lip": "Lip Tricks",
+      "HP To Bowl": [],
+      "HP To Railbox": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Havin A Picnic": "Grind Tricks",
+      "Hexbox Gap": [],
+      "High Jumper": [],
+      "High Sticker": [],
+      "Nail The Rail": "Grind Tricks",
+      "No Kidding Around": [],
+      "Over The Barrier": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 7, "Ollie": 4 } }]
+      },
+      "Over The Bridge": [],
+      "Over The Deck": [],
+      "Over The HP": "Wallrides",
+      "Over The Wall": [],
+      "Rail Secret Area Key": "Grind Tricks",
+      "Rail To Rail": "Grind Tricks",
+      "Railing Hop": [],
+      "Ride The Wave": "Lip Tricks",
+      "Shoot The Gap": "Grind Tricks",
+      "Skatin On The Dock Of The Bay": "Grind Tricks",
+      "Mr. Small Lips": "Lip Tricks",
+      "Sodee Pop Gap": {
+        "any": ["Wallrides", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Stairset": [],
+      "Surfin U.S.A.": "Grind Tricks",
+      "Van Secret Area Key": "Grind Tricks",
+      "Wave Wall Minigap": "Grind Tricks"
+    },
+    "philadelphia": {
+      "Awning Grind": "Grind Tricks",
+      "Bench Gap": "Grind Tricks",
+      "Phillyside Big Bowl Lip": "Lip Tricks",
+      "Chillin' On The Balcony": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Death From Above": { "all": ["Grind Tricks"], "goal_id": 7 },
+      "Easy Post Ollie": [],
+      "Flatlands Techin'": "Manual Tricks",
+      "Fly By Wire": "Grind Tricks",
+      "Fountain Ping!": { "all": ["Grind Tricks"], "goal_id": 7 },
+      "Funbox Transfer": "Grind Tricks",
+      "Funbox Wheelie": "Manual Tricks",
+      "Grind of Faith": { "all": ["Grind Tricks"], "goal_id": 7 },
+      "Grind Up Dem Stairs": "Grind Tricks",
+      "Phillyside HP Lip": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Hobo Gap": "Grind Tricks",
+      "Just Visiting": "Grind Tricks",
+      "Little Corner Grind": {
+        "all": ["Grind Tricks"],
+        "any": [{ "stats": { "Ollie": 10 } }, "Wallrides"]
+      },
+      "Long Stair": "Grind Tricks",
+      "Manual Stimulation": { "all": ["Grind Tricks", "Manual Tricks"] },
+      "Medium Stair": "Grind Tricks",
+      "Phillyside Mid Bowl Lip": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Phillyside New Bowl Lip": { "all": ["Grind Tricks", "Lip Tricks"] },
+      "Phillyside HP Transfer": "Grind Tricks",
+      "Phillyside Hop": "Grind Tricks",
+      "Pillar Fight": "Grind Tricks",
+      "Pillar Hop": "Grind Tricks",
+      "Planter Double Pillar Gap": "Grind Tricks",
+      "Planter Transfer": "Grind Tricks",
+      "Post Ollie": [],
+      "Railing To Planter": "Grind Tricks",
+      "Rockin' The Stairs": "Manual Tricks",
+      "Short Stair": "Grind Tricks",
+      "Stair Set": [],
+      "Statue Hop": [],
+      "THPS Statue Gap": {
+        "all": [{ "goal_id": 7 }, { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Telephone Co. Gap": "Grind Tricks",
+      "Track Smack": "Grind Tricks",
+      "Train Hard": "Grind Tricks",
+      "Up The Small Step Set": [],
+      "World's Most Obvious Gap": []
+    },
+    "bullring": {
+      "Air Toro": [],
+      "Big Enchilada Mama": { "stats": { "Speed": 6, "Ollie": 4 } },
+      "Box To Banana": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 8, "Ollie": 4 } }]
+      },
+      "Box To Rail": "Grind Tricks",
+      "Clenchfest!": "Grind Tricks",
+      "Friggin A Hombre": "Grind Tricks",
+      "Enjoyin The View": "Grind Tricks",
+      "Finesse Test": "Grind Tricks",
+      "Gate Gap": [],
+      "Grindin The Pipe": "Grind Tricks",
+      "Kink": "Grind Tricks",
+      "Launch To Banana": "Grind Tricks",
+      "Launch To Rail": "Grind Tricks",
+      "Launchin On Up": [],
+      "Launchin The Pipe": [],
+      "Lil Wee Wussy Gap": "Grind Tricks",
+      "Nailin Da Rail": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 4, "Ollie": 8 } }]
+      },
+      "Nice Friggin Ankles": "Grind Tricks",
+      "Plat Gap": [],
+      "Rail Plat Gap": "Grind Tricks",
+      "Ramp Rail To Banana": "Grind Tricks",
+      "Ramp Rail To Rail": "Grind Tricks",
+      "Rollin Gap": [],
+      "Takin The High Road": "Grind Tricks",
+      "Threadin The Needle": [],
+      "Tight Gap": [],
+      "Way To Go Amigo": "Grind Tricks",
+      "Way To Go Gringo!!!": [],
+      "Wussy Rollin Gap": [],
+      "Up To The Stands": []
+    },
+    "chopper_drop": {
+      "1 Potato": "Grind Tricks",
+      "2 Potato": "Grind Tricks",
+      "3 Potato": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 4, "Ollie": 10 } }]
+      },
+      "70 ft": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "80 ft": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "90 ft": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Heli Grind": "Grind Tricks",
+      "Into The Heli": [],
+      "Rail Hop": "Grind Tricks",
+      "Whoomah": "Lip Tricks"
+    },
+    "skate_heaven": {
+      "Airs Hole": [],
+      "Big Fat Portal Gap": [],
+      "Blowin It Out The Hole!": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 10 } }]
+      },
+      "Cleaning The Pipes": [],
+      "Clearing the Swings": { "stats": { "Speed": 4, "Ollie": 4 } },
+      "Down 2 Tonys Island": [],
+      "Dropping In On Tony": [],
+      "Feed Me!!!": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 10 } }]
+      },
+      "Portal Gap": [],
+      "Gutter 2 San Dieguito Roof (Air)": "Grind Tricks",
+      "The Holy Crail": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 10 } }]
+      },
+      "House of Tony 2 Sadlands": [],
+      "Isle of Tony 2 Sadlands": [],
+      "Jumpin Da Hub": [],
+      "Northeast Snake Gap": [],
+      "Northwest Snake Gap": [],
+      "Over the Dome": [],
+      "Platform Gap": [],
+      "Reverse Wussy Snake Gap": [],
+      "Reverse Zag Gap": { "stats": { "Speed": 10, "Ollie": 4 } },
+      "Reverse Zig Gap": [],
+      "Sadlands 2 San Dieguito Hall": [],
+      "Sadlands Path Gap": [],
+      "Sadlands Up 2 Isle of Tony": [],
+      "San Dieguito Hall 2 Sadlands": [],
+      "San Dieguito Ten Set": [],
+      "San Dieguito Window 2 Sadlands": [],
+      "Tight Landing": { "stats": { "Speed": 8, "Ollie": 4 } },
+      "Tunnel Of Luvin": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 10 } }]
+      },
+      "Up 2 Combi": [],
+      "Weak Sauce Wussy Snake Gap": [],
+      "Weak Sauce Zag Gap": [],
+      "Weak Sauce Zig Gap": [],
+      "Woohoo Oh Ho Yeehee!!!": {
+        "all": ["Wallrides", { "stats": { "Speed": 5, "Ollie": 4 } }]
+      },
+      "Wussy Snake Gap": [],
+      "Zag Gap": [],
+      "Zig Gap": [],
+      "90 Degree Ramp Rail Gap": "Grind Tricks",
+      "90 Degree Sadlands Rail Gap": "Grind Tricks",
+      "Bench Gap": "Grind Tricks",
+      "Bench Gap Series": "Grind Tricks",
+      "Chen Rail Series": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 10 } }]
+      },
+      "Fence 2 Radramp": "Grind Tricks",
+      "Gutter 2 San Dieguito Roof (Grind)": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 6, "Ollie": 4 } }]
+      },
+      "Kicker 2 Railspan": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 4 } }]
+      },
+      "Longrail": "Grind Tricks",
+      "Mid Intersect Sad Gap": "Grind Tricks",
+      "Northern Crossover Sad Gap": "Grind Tricks",
+      "Northern Intersect Sad Gap": "Grind Tricks",
+      "Northern Swingrail": "Grind Tricks",
+      "Off The Roof 2 Rail": "Grind Tricks",
+      "Radramp 2 Islands Edge": "Grind Tricks",
+      "Radramp 2 Snakerun": "Grind Tricks",
+      "Rail 2 Kicker 2 Rail 2 Bench": "Grind Tricks",
+      "Rail 2 Snakerun": "Grind Tricks",
+      "Ramp 2 Rail": "Grind Tricks",
+      "Ramp Rail Gap": "Grind Tricks",
+      "Rimrail Gap": "Grind Tricks",
+      "San Dieguito Hall 2 Edge": "Grind Tricks",
+      "San Dieguito Roof 2 Edge": "Grind Tricks",
+      "Southern Crossover Sad Gap": "Grind Tricks",
+      "Southern Intersect Sad Gap": "Grind Tricks",
+      "Southern Swingrail": "Grind Tricks",
+      "Swinging The Set": "Grind Tricks",
+      "Time 2 Feed The Volcano!!!": "Grind Tricks",
+      "Isle of Tony 2 Edge ": "Grind Tricks",
+      "Top Of Da World Ma!!!": "Grind Tricks",
+      "Up 2 Pipe Rail": "Grind Tricks"
+    }
+  },
+  "stat_points": {
+    "street": {
+      "warehouse": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "school": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "mall": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "skate_park": {
+        "Stat Point 1": [],
+        "Stat Point 2": "Wallrides"
+      },
+      "downtown": {
+        "Stat Point 1": {
+          "any": [
+            { "all": ["Wallrides", "Grind Tricks"] },
+            { "stats": { "Speed": 8, "Ollie": 4 } }
+          ]
+        },
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "downhill_jam": {
+        "Stat Point 1": { "all": ["Grind Tricks", "Wallrides"] },
+        "Stat Point 2": { "stats": { "Speed": 8, "Ollie": 4 } },
+        "Stat Point 3": []
+      },
+      "burnside": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "streets": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "roswell": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "hangar": {
+        "Stat Point 1": [],
+        "Stat Point 2": "Grind Tricks"
+      },
+      "school_ii": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": "Grind Tricks"
+      },
+      "marseille": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "ny_city": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "venice_beach": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": { "any": ["Grind Tricks", "Wallrides"] }
+      },
+      "skatestreet": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "philadelphia": {
+        "Stat Point 1": [],
+        "Stat Point 2": "Grind Tricks",
+        "Stat Point 3": "Grind Tricks",
+        "Stat Point 4": "Wallrides"
+      },
+      "bullring": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "chopper_drop": {},
+      "skate_heaven": {}
+    },
+    "park": {
+      "warehouse": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "school": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "mall": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "skate_park": {
+        "Stat Point 1": "Wallrides",
+        "Stat Point 2": []
+      },
+      "downtown": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "downhill_jam": {
+        "Stat Point 1": [],
+        "Stat Point 2": "Wallrides",
+        "Stat Point 3": []
+      },
+      "burnside": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": []
+      },
+      "streets": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "roswell": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "hangar": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": []
+      },
+      "school_ii": {
+        "Stat Point 1": [],
+        "Stat Point 2": "Grind Tricks",
+        "Stat Point 3": [],
+        "Stat Point 4": { "all": ["Grind Tricks", "Wallrides"] }
+      },
+      "marseille": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "ny_city": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "venice_beach": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "skatestreet": {
+        "Stat Point 1": [],
+        "Stat Point 2": { "all": ["Grind Tricks", "Wallrides"] }
+      },
+      "philadelphia": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "bullring": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "chopper_drop": {},
+      "skate_heaven": {}
+    },
+    "vert": {
+      "warehouse": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "school": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "mall": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "skate_park": {
+        "Stat Point 1": [],
+        "Stat Point 2": { "all": ["Grind Tricks", "Wallrides"] }
+      },
+      "downtown": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": {
+          "any": [
+            { "all": ["Wallrides", "Grind Tricks"] },
+            { "stats": { "Speed": 8, "Ollie": 4 } }
+          ]
+        }
+      },
+      "downhill_jam": {
+        "Stat Point 1": [],
+        "Stat Point 2": { "stats": { "Speed": 8, "Ollie": 4 } },
+        "Stat Point 3": []
+      },
+      "burnside": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "streets": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "roswell": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "hangar": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": []
+      },
+      "school_ii": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": "Grind Tricks",
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "marseille": {
+        "Stat Point 1": [],
+        "Stat Point 2": []
+      },
+      "ny_city": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "venice_beach": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "skatestreet": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": []
+      },
+      "philadelphia": {
+        "Stat Point 1": "Grind Tricks",
+        "Stat Point 2": "Grind Tricks",
+        "Stat Point 3": [],
+        "Stat Point 4": []
+      },
+      "bullring": {
+        "Stat Point 1": [],
+        "Stat Point 2": [],
+        "Stat Point 3": []
+      },
+      "chopper_drop": {},
+      "skate_heaven": {}
+    }
+  },
+  "vv_symbols": {
+    "warehouse": {
+      "Vicarious Visions Symbol": "Wallrides"
+    },
+    "school": {
+      "Vicarious Visions Symbol": { "all": ["Grind Tricks", "Wallrides"] }
+    },
+    "mall": {
+      "Vicarious Visions Symbol": []
+    },
+    "skate_park": {
+      "Vicarious Visions Symbol": { "all": ["Grind Tricks", "Wallrides"] }
+    },
+    "downtown": {
+      "Vicarious Visions Symbol": []
+    },
+    "downhill_jam": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "burnside": {
+      "Vicarious Visions Symbol": []
+    },
+    "streets": {
+      "Vicarious Visions Symbol": []
+    },
+    "roswell": {
+      "Vicarious Visions Symbol": []
+    },
+    "hangar": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "school_ii": {
+      "Vicarious Visions Symbol": []
+    },
+    "marseille": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "ny_city": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "venice_beach": {
+      "Vicarious Visions Symbol": []
+    },
+    "skatestreet": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "philadelphia": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "bullring": {
+      "Vicarious Visions Symbol": "Grind Tricks"
+    },
+    "chopper_drop": {
+      "Vicarious Visions Symbol": []
+    },
+    "skate_heaven": {
+      "Vicarious Visions Symbol": {
+        "all": ["Grind Tricks", { "stats": { "Speed": 10, "Ollie": 10 } }]
+      }
+    }
+  }
+}

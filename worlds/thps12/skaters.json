@@ -1,0 +1,202 @@
+[
+  {
+    "key": "tonyhawk",
+    "name": "Tony Hawk",
+    "tag": "Skaters.Pros.TonyHawk",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/TonyHawk/SkaterInfoData_TonyHawk.SkaterInfoData_TonyHawk"
+  },
+  {
+    "key": "bobburnquist",
+    "name": "Bob Burnquist",
+    "tag": "Skaters.Pros.BobBurnquist",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/BobBurnquist/SkaterInfoData_BobBurnquist.SkaterInfoData_BobBurnquist"
+  },
+  {
+    "key": "jamiethomas",
+    "name": "Jamie Thomas",
+    "tag": "Skaters.Pros.JamieThomas",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/JamieThomas/SkaterInfoData_JamieThomas.SkaterInfoData_JamieThomas"
+  },
+  {
+    "key": "rodneymullen",
+    "name": "Rodney Mullen",
+    "tag": "Skaters.Pros.RodneyMullen",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/RodneyMullen/SkaterInfoData_RodneyMullen.SkaterInfoData_RodneyMullen"
+  },
+  {
+    "key": "stevecaballero",
+    "name": "Steve Caballero",
+    "tag": "Skaters.Pros.SteveCaballero",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/SteveCaballero/SkaterInfoData_SteveCaballero.SkaterInfoData_SteveCaballero"
+  },
+  {
+    "key": "buckylasek",
+    "name": "Bucky Lasek",
+    "tag": "Skaters.Pros.BuckyLasek",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/BuckyLasek/SkaterInfoData_BuckyLasek.SkaterInfoData_BuckyLasek"
+  },
+  {
+    "key": "chadmuska",
+    "name": "Chad Muska",
+    "tag": "Skaters.Pros.ChadMuska",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/ChadMuska/SkaterInfoData_ChadMuska.SkaterInfoData_ChadMuska"
+  },
+  {
+    "key": "elissasteamer",
+    "name": "Elissa Steamer",
+    "tag": "Skaters.Pros.ElissaSteamer",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/ElissaSteamer/SkaterInfoData_ElissaSteamer.SkaterInfoData_ElissaSteamer"
+  },
+  {
+    "key": "erickoston",
+    "name": "Eric Koston",
+    "tag": "Skaters.Pros.ErickOston",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/EricKoston/SkaterInfoData_EricKoston.SkaterInfoData_EricKoston"
+  },
+  {
+    "key": "geoffrowley",
+    "name": "Geoff Rowley",
+    "tag": "Skaters.Pros.GeoffRowley",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/GeoffRowley/SkaterInfoData_GeoffRowley.SkaterInfoData_GeoffRowley"
+  },
+  {
+    "key": "kareemcampbell",
+    "name": "Kareem Campbell",
+    "tag": "Skaters.Pros.KareemCampbell",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/KareemCampbell/SkaterInfoData_KareemCampbell.SkaterInfoData_KareemCampbell"
+  },
+  {
+    "key": "runeglifberg",
+    "name": "Rune Glifberg",
+    "tag": "Skaters.Pros.RuneGlifberg",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/RuneGlifberg/SkaterInfoData_RuneGlifberg.SkaterInfoData_RuneGlifberg"
+  },
+  {
+    "key": "andrewreynolds",
+    "name": "Andrew Reynolds",
+    "tag": "Skaters.Pros.AndrewReynolds",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/AndrewReynolds/SkaterInfoData_AndrewReynolds.SkaterInfoData_AndrewReynolds"
+  },
+  {
+    "key": "aorinishimura",
+    "name": "Aori Nishimura",
+    "tag": "Skaters.Pros.AoriNishimura",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/AoriNishimura/SkaterInfoData_AoriNishimura.SkaterInfoData_AoriNishimura"
+  },
+  {
+    "key": "laceybaker",
+    "name": "Leo Baker",
+    "tag": "Skaters.Pros.LaceyBaker",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/LaceyBaker/SkaterInfoData_LaceyBaker.SkaterInfoData_LaceyBaker"
+  },
+  {
+    "key": "leticiabufoni",
+    "name": "Leticia Bufoni",
+    "tag": "Skaters.Pros.LeticiaBufoni",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/LeticiaBufoni/SkaterInfoData_LeticiaBufoni.SkaterInfoData_LeticiaBufoni"
+  },
+  {
+    "key": "lizziearmetto",
+    "name": "Lizzie Armanto",
+    "tag": "Skaters.Pros.LizzieArmetto",
+    "style": "park",
+    "native_style": 3,
+    "asset": "/Game/Shared/Characters/data/Skaters/LizzieArmanto/SkaterInfoData_LizzieArmanto.SkaterInfoData_LizzieArmanto"
+  },
+  {
+    "key": "nyjahouston",
+    "name": "Nyjah Huston",
+    "tag": "Skaters.Pros.NyjaHouston",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/NyjahHuston/SkaterInfoData_NyjahHuston.SkaterInfoData_NyjahHuston"
+  },
+  {
+    "key": "rileyhawk",
+    "name": "Riley Hawk",
+    "tag": "Skaters.Pros.RileyHawk",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/RileyHawk/SkaterInfoData_RileyHawk.SkaterInfoData_RileyHawk"
+  },
+  {
+    "key": "shaneoneil",
+    "name": "Shane O'Neill",
+    "tag": "Skaters.Pros.ShaneOneil",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/ShaneONeil/SkaterInfoData_ShaneONeil.SkaterInfoData_ShaneOneil"
+  },
+  {
+    "key": "tyshawnjones",
+    "name": "Tyshawn Jones",
+    "tag": "Skaters.Pros.TyshawnJones",
+    "style": "street",
+    "native_style": 1,
+    "asset": "/Game/Shared/Characters/data/Skaters/TyshawnJones/SkaterInfoData_TyshawnJones.SkaterInfoData_TyshawnJones"
+  },
+  {
+    "key": "secretskater1",
+    "name": "Officer Dick",
+    "tag": "Skaters.Pros.SecretSkater1",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/SecretSkater1/SkaterInfoData_SecretSkater1.SkaterInfoData_SecretSkater1"
+  },
+  {
+    "key": "secretskater2",
+    "name": "Roswell Alien",
+    "tag": "Skaters.Pros.SecretSkater2",
+    "style": "vert",
+    "native_style": 2,
+    "asset": "/Game/Shared/Characters/data/Skaters/SecretSkater2/SkaterInfoData_SecretSkater2.SkaterInfoData_SecretSkater2"
+  },
+  {
+    "key": "ripper",
+    "name": "Ripper",
+    "tag": "Skaters.Pros.Ripper",
+    "style": "park",
+    "native_style": 3,
+    "asset": "/Game/Shared/Characters/data/Skaters/Ripper/SkaterInfoData_Ripper.SkaterInfoData_Ripper"
+  },
+  {
+    "key": "createaskater",
+    "name": "Create-A-Skater",
+    "tag": "Skaters.CreateASkater",
+    "style": "park",
+    "native_style": 3,
+    "asset": "/Game/Shared/Characters/data/SkaterInfoData_CustomSkaterTemplate.SkaterInfoData_CustomSkaterTemplate"
+  }
+]

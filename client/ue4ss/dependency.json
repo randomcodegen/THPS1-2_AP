@@ -1,0 +1,19 @@
+{
+  "version": "3.0.1-1181-g83330635",
+  "repository": "https://github.com/UE4SS-RE/RE-UE4SS.git",
+  "commit": "8333063595fa3c49ad307f3b0f732accbb760d25",
+  "unreal_submodule_commit": "fbb4fdd3fffc59d5b5268b23a643f500f702115e",
+  "archive": "https://github.com/UE4SS-RE/RE-UE4SS/releases/download/experimental/zDEV-UE4SS_v3.0.1-1181-g83330635.zip",
+  "archive_sha256": "82378cd7f679d055026286f11347355ac67c712f21eb892060c902bb0184b907",
+  "header_dependencies": {
+    "imgui": "5d4126876bc10396d4c6511853ff10964414c776",
+    "textedit": "6d943aba9f7cef05da80b86dbb0253b63818f95c",
+    "fmt": "40626af88bd7df9a5fb80be7b25ac85b122d6c21"
+  },
+  "configuration": "Game__Shipping__Win64",
+  "engine": "4.24",
+  "status": "cpp_integrated",
+  "runtime": "references/UE4SS/sdk-83330635/ue4ss/UE4SS.dll",
+  "runtime_sha256": "ce5e3c46a920cc00b2817ac61e438c9162830290379d0b5b9c4dfc2b29459290",
+  "proxy_sha256": "93b9431a5a4f32c675d269c5da1c9b3ec6f88552ec20c282ab435f411e9271fb"
+}

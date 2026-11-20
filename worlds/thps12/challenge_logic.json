@@ -1,0 +1,3520 @@
+{
+  "_schema": 1,
+  "_instructions": {
+    "inheritance": "Goal/gap/stat/VV routes and children are inherited automatically.",
+    "rules": "These rules replace only the additional trick/stat requirements. null restores the default.",
+    "syntax": "Use the location logic all/any/count/stats syntax. Use full Unlock park goal item names, not local goal_id numbers.",
+    "hidden": "Keys starting @ are native dependencies, not extra AP locations. Their rules can also be edited."
+  },
+  "challenges": {
+    "Challenge: Flips": "Flip Tricks",
+    "Challenge: Grabs": "Grab Tricks",
+    "Challenge: Lip Time": "Lip Tricks",
+    "Challenge: Lips": "Lip Tricks",
+    "Challenge: Revert": "Reverts",
+    "Challenge: Specialty": {
+      "any": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Lip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Wall Bounce": { "all": ["Wallrides", "Grind Tricks"] },
+    "Challenge: Hardflip to Line": "Flip Tricks",
+    "Challenge: Grabbing Everything": "Grab Tricks",
+    "Challenge: Feeling Lippy": "Lip Tricks",
+    "Challenge: Big Lip Energy": "Lip Tricks",
+    "Challenge: Flatlands": "Manual Tricks",
+    "Challenge: Grind Time": "Grind Tricks",
+    "Challenge: Grinds": "Grind Tricks",
+    "Challenge: Manual Time": "Manual Tricks",
+    "Challenge: Lip to Revert": {
+      "all": ["Lip Tricks", "Manual Tricks", "Reverts"]
+    },
+    "Challenge: Revert to Manual": {
+      "all": ["Grab Tricks", "Manual Tricks", "Reverts"]
+    },
+    "Challenge: Street Transfer": {
+      "all": ["Manual Tricks", "Flip Tricks", "Grind Tricks"]
+    },
+    "Challenge: Vert Break": { "all": ["Grab Tricks", "Grind Tricks"] },
+    "Challenge: Flatlander": "Manual Tricks",
+    "Challenge: Just Grinding": "Grind Tricks",
+    "Challenge: Grinding Away": "Grind Tricks",
+    "Challenge: Manual Override": "Manual Tricks",
+    "Challenge: High Combo": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: 24 and 1 more": {
+      "all": ["Manual Tricks"],
+      "any": [
+        "Grind Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: Score": [],
+    "Challenge: High 5": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: 15 and Back": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: OVERTIME": {
+      "any": ["Grind Tricks", "Manual Tricks", "Lip Tricks"]
+    },
+    "Challenge: 10,000 Stat Man": [],
+    "Challenge: Bag of Combos": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: The Big Score": [],
+    "Challenge: Multiplication": {
+      "all": ["Manual Tricks"],
+      "any": [
+        "Grind Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_Grind2Man_Gap1 [30300067]": "Manual Tricks",
+    "@Practice_Grind2Man_Gap2 [30300068]": "Manual Tricks",
+    "@Practice_Grind2Man_Gap3 [30300069]": "Manual Tricks",
+    "@Practice_Grind2Man_Gap4 [30300070]": "Manual Tricks",
+    "@Practice_Grind2Man_Gap5 [30300071]": "Manual Tricks",
+    "Challenge: Street Practice": [],
+    "@Practice_GrindSwitch_Gap1 [30300073]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_GrindSwitch_Gap2 [30300074]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_GrindSwitch_Gap3 [30300075]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_GrindSwitch_Gap4 [30300076]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_GrindSwitch_Gap5 [30300077]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: Grind Switching": [],
+    "@Practice_Lip2Revert_Gap1 [30300079]": {
+      "all": ["Manual Tricks", "Reverts"]
+    },
+    "@Practice_Lip2Revert_Gap2 [30300080]": {
+      "all": ["Manual Tricks", "Reverts"]
+    },
+    "@Practice_Lip2Revert_Gap3 [30300081]": {
+      "all": ["Manual Tricks", "Reverts"]
+    },
+    "@Practice_Lip2Revert_Gap4 [30300082]": {
+      "all": ["Manual Tricks", "Reverts"]
+    },
+    "@Practice_Lip2Revert_Gap5 [30300083]": {
+      "all": ["Manual Tricks", "Reverts"]
+    },
+    "Challenge: Get Your Lips": [],
+    "@Practice_Multiplier_Gap1 [30300085]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_Multiplier_Gap2 [30300086]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_Multiplier_Gap3 [30300087]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_Multiplier_Gap4 [30300088]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Practice_Multiplier_Gap5 [30300089]": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: All-Time Multiplier": "Manual Tricks",
+    "@Practice_Revert2Man_Gap1 [30300091]": {
+      "all": ["Grab Tricks", "Reverts"]
+    },
+    "@Practice_Revert2Man_Gap2 [30300092]": {
+      "all": ["Grab Tricks", "Reverts"]
+    },
+    "@Practice_Revert2Man_Gap3 [30300093]": {
+      "all": ["Grab Tricks", "Reverts"]
+    },
+    "@Practice_Revert2Man_Gap4 [30300094]": {
+      "all": ["Grab Tricks", "Reverts"]
+    },
+    "@Practice_Revert2Man_Gap5 [30300095]": {
+      "all": ["Grab Tricks", "Reverts"]
+    },
+    "Challenge: Re-Re-Vert": [],
+    "Challenge: Overly Special": [],
+    "@Practice_Specials_Obj1 [30300098]": {
+      "any": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Lip Tricks", "Special Tricks"] }
+      ]
+    },
+    "@Practice_Specials_Obj2 [30300099]": {
+      "all": [
+        { "all": ["Lip Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "@Practice_Specials_Obj3 [30300100]": {
+      "any": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Lip Tricks", "Special Tricks"] }
+      ]
+    },
+    "@Practice_Specials_Obj4 [30300101]": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "@Practice_Specials_Obj5 [30300102]": {
+      "any": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Lip Tricks", "Special Tricks"] }
+      ]
+    },
+    "@Practice_VertBreak_Gap1 [30300103]": "Grab Tricks",
+    "@Practice_VertBreak_Gap2 [30300104]": "Grab Tricks",
+    "@Practice_VertBreak_Gap3 [30300105]": "Grab Tricks",
+    "@Practice_VertBreak_Gap4 [30300106]": "Grab Tricks",
+    "@Practice_VertBreak_Gap5 [30300107]": "Grab Tricks",
+    "Challenge: Break the Vert": [],
+    "@Practice_WallTrick_Gap1 [30300109]": "Wallrides",
+    "@Practice_WallTrick_Gap2 [30300110]": "Wallrides",
+    "@Practice_WallTrick_Gap3 [30300111]": "Wallrides",
+    "@Practice_WallTrick_Gap4 [30300112]": "Wallrides",
+    "@Practice_WallTrick_Gap5 [30300113]": "Wallrides",
+    "Challenge: Wall-to-Wall": [],
+    "Challenge: Pro-ficiency": [],
+    "Challenge: Rags to Riches": [],
+    "Challenge: Full Completion": [],
+    "Challenge: Eldest": [],
+    "Challenge: Metallic": [],
+    "Challenge: Build it Up": [],
+    "Challenge: Play Create": [],
+    "Challenge: Smarty Pants": [],
+    "Challenge: C-C-Combo": [],
+    "Challenge: Ranked": [],
+    "@Aori_CompleteAll [30300144]": [],
+    "@Baker_CompleteAll [30300145]": [],
+    "@Bucky_CompleteAll [30300146]": [],
+    "@Bufoni_CompleteAll [30300147]": [],
+    "@Burnquist_CompleteAll [30300148]": [],
+    "@Caballero_CompleteAll [30300149]": [],
+    "@Elissa_CompleteAll [30300150]": [],
+    "@Jamie_CompleteAll [30300151]": [],
+    "@Kareem_CompleteAll [30300152]": [],
+    "@Koston_CompleteAll [30300153]": [],
+    "@Lizzie_CompleteAll [30300154]": [],
+    "@Mullen_CompleteAll [30300155]": [],
+    "@Muska_CompleteAll [30300156]": [],
+    "@Nyjah_CompleteAll [30300157]": [],
+    "@Reynolds_CompleteAll [30300158]": [],
+    "@Riley_CompleteAll [30300159]": [],
+    "@Rowley_CompleteAll [30300160]": [],
+    "@Rune_CompleteAll [30300161]": [],
+    "@Shane_CompleteAll [30300162]": [],
+    "@Tony_CompleteAll [30300163]": [],
+    "@Tyshawn_CompleteAll [30300164]": [],
+    "Challenge: Speedrun? What?": [],
+    "Challenge: Combo-Riffic": [],
+    "Challenge: Customized": [],
+    "Challenge: Edit Stats": { "item": "Stat Point", "count": 1 },
+    "Challenge: Skate Pals": [],
+    "Challenge: Portfolio": [],
+    "Challenge: Creator": [],
+    "Challenge: Accessorize!": [],
+    "Challenge: Facelift": [],
+    "Challenge: Bought the Farm": [],
+    "Challenge: 4 for Four": [],
+    "Challenge: Medallion": [],
+    "@Achieve_Medal_Bullring [30300128]": [],
+    "@Achieve_Medal_Burnside [30300129]": [],
+    "@Achieve_Medal_Marseille [30300130]": [],
+    "@Achieve_Medal_Roswell [30300131]": [],
+    "@Achieve_Medal_SkatePark [30300132]": [],
+    "@Achieve_Medal_Street [30300133]": [],
+    "Challenge: Hit the Deck": [],
+    "Challenge: Logo-Go-Go": [],
+    "@SpeedrunUnlock_Downhill [30300178]": [],
+    "@SpeedrunUnlock_Downtown [30300179]": [],
+    "@SpeedrunUnlock_Hangar [30300180]": [],
+    "@SpeedrunUnlock_Mall [30300181]": [],
+    "@SpeedrunUnlock_NYC [30300182]": [],
+    "@SpeedrunUnlock_Philadelphia [30300183]": [],
+    "@SpeedrunUnlock_School [30300184]": [],
+    "@SpeedrunUnlock_School2 [30300185]": [],
+    "@SpeedrunUnlock_Streets [30300186]": [],
+    "@SpeedrunUnlock_Venice [30300187]": [],
+    "@SpeedrunUnlock_Warehouse [30300188]": [],
+    "Challenge: Rookie Badge": [],
+    "Challenge: Legend Badge": [],
+    "Challenge: Veteran Badge": [],
+    "@Title_Amateur [30300212]": [],
+    "@Title_Pro [30300213]": [],
+    "@Title_SemiPro [30300214]": [],
+    "Challenge: Golden": [],
+    "@EarlyUnlock_School [30300216]": [],
+    "@EarlyUnlock_School2 [30300217]": [],
+    "@Gold_Bullring [30300218]": [],
+    "@Gold_Bullring_Backend [30300219]": [],
+    "@Gold_Bullring_Nested [30300220]": [],
+    "@Gold_Burnside [30300221]": [],
+    "@Gold_Burnside_Backend [30300222]": [],
+    "@Gold_Burnside_Nested [30300223]": [],
+    "@Gold_Marseille [30300224]": [],
+    "@Gold_Marseille_Backend [30300225]": [],
+    "@Gold_Marseille_Nested [30300226]": [],
+    "@Gold_Roswell [30300227]": [],
+    "@Gold_Roswell_Backend [30300228]": [],
+    "@Gold_Roswell_Nested [30300229]": [],
+    "@Gold_SkatePark [30300230]": [],
+    "@Gold_SkatePark_Backend [30300231]": [],
+    "@Gold_SkatePark_Nested [30300232]": [],
+    "@Gold_SkateStreet [30300233]": [],
+    "@Gold_SkateStreet_Backend [30300234]": [],
+    "@Gold_SkateStreet_Nested [30300235]": [],
+    "@THPS1_Progress_Backend [30300236]": [],
+    "Challenge: THPS1": [],
+    "@THPS2_Progress_Backend [30300238]": [],
+    "Challenge: THPS2": [],
+    "Challenge: Bullring Gaps": [],
+    "Challenge: Burnside Gaps": [],
+    "Challenge: Chopper Drop Gaps": [],
+    "Challenge: Downhill Jam Gaps": [],
+    "Challenge: Downtown Gaps": [],
+    "Challenge: Hangar Gaps": [],
+    "Challenge: Mall Gaps": [],
+    "Challenge: Marseille Gaps": [],
+    "Challenge: NYC Gaps": [],
+    "Challenge: Philly Gaps": [],
+    "Challenge: Roswell Gaps": [],
+    "Challenge: School Gaps": [],
+    "Challenge: School II Gaps": [],
+    "Challenge: Skate Heaven Gaps": [],
+    "Challenge: Skate Park Gaps": [],
+    "Challenge: Skatestreet Gaps": [],
+    "Challenge: Streets Gaps": [],
+    "Challenge: Venice Beach Gaps": [],
+    "Challenge: Warehouse Gaps": [],
+    "Challenge: Rollin' Reverts": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Transferring to Master": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: The Halfpipe Grind": "Reverts",
+    "Challenge: For the Wimps": [],
+    "Challenge: Grind the Wind": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Air Holes": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Salute the Rails": "Reverts",
+    "Challenge: Big Awns": {
+      "all": ["Manual Tricks", "Reverts"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Wheelies for days": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Rolling with the Stars": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Table to Table": [],
+    "Challenge: Tricky Roof Hops": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Sliding Across The Floor": [],
+    "Challenge: Bowling for HP": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Hubba Hubba Slide": [],
+    "Challenge: Uphill Tester": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Chop and Channel": [],
+    "Challenge: Long Ways to Go": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Up Up on the Bridge": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: But for 100 Feet": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Burliest Deck": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Difficult Corners": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Dropped on Tony": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: 5 Million Watt Light": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Down that Hill": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Boxes of Fun": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: From Ramp To Grind": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Roof Crazy!": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: School In The Air": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Pool Hop": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Over That Wall": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Down the Street": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Fences and Roofs": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Overgrind": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Bullring Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_BullringHidden [30300429]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Burnside Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_BurnsideHidden [30300431]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Chopper Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_ChopperDropHidden [30300433]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Downhill Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_DownhillHidden [30300435]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Downtown Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_DowntownHidden [30300437]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Hangar Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_HangarHidden [30300439]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Mall Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_MallHidden [30300441]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Marseille Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_MarseilleHidden [30300443]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: NY City Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_NYCHidden [30300445]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Philadelphia Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_PhiladelphiaHidden [30300447]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Rare Metals": [],
+    "Challenge: Ten Penny Nail": [],
+    "Challenge: Multi-Platinum": [],
+    "Challenge: Platinum": [],
+    "@Platinum_RoswellHidden [30300452]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Roswell Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_SchoolHidden [30300454]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: School Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_School2Hidden [30300456]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: School II Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_SkateHeavenHidden [30300459]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Heaven Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_SkateParkHidden [30300461]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Skate Park Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_SkateStreetHidden [30300463]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Skatestreet Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_StreetsHidden [30300465]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Streets Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_VeniceHidden [30300467]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Venice Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "@Platinum_WarehouseHidden [30300469]": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Warehouse Platinum": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: 3 Gaps Down": [],
+    "Challenge: Combo 8, Booth 2": [],
+    "Challenge: Grabbin' 20 and 5": [],
+    "@Ontour_Downhill_Hidden [30300474]": "Grab Tricks",
+    "Challenge: Truck Grind": [],
+    "@Ontour_Downtown_Hidden [30300476]": "Grind Tricks",
+    "Challenge: Far Too Cold": [],
+    "@Ontour_Hangar_Hidden [30300478]": "Grab Tricks",
+    "Challenge: Fountaineer": [],
+    "@Ontour_Mall_Hidden [30300480]": "Flip Tricks",
+    "Challenge: Entry-Level Grinder": [],
+    "@Ontour_NYC_Hidden [30300482]": "Grind Tricks",
+    "Challenge: Chillflip": [],
+    "@Ontour_Philadelphia_Hidden [30300484]": "Flip Tricks",
+    "Challenge: Roof Hoppin'": [],
+    "Challenge: Roof Jumpin'": [],
+    "@Ontour_School2_Hidden [30300487]": "Flip Tricks",
+    "@Ontour_School_Hidden [30300488]": "Flip Tricks",
+    "Challenge: Rampin' and Grabbin'": [],
+    "@Ontour_Streets_Hidden [30300490]": "Grab Tricks",
+    "Challenge: Muska Beach": [],
+    "@Ontour_Venice_Hidden [30300492]": "Grind Tricks",
+    "Challenge: Do a Kickflip!": [],
+    "@Ontour_Warehouse_Hidden [30300494]": "Flip Tricks",
+    "Challenge: All-American Gaps": [],
+    "Challenge: World-Wide Gaps": [],
+    "Challenge: Bullring Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Burnside Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Chopper Drop Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Downhill Jam Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Downtown Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Hangar Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Mall Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Marseille Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: NY City Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Philadelphia Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Roswell Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: School Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: School II Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Skate Heaven Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Skate Park Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Skatestreet Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Streets Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Venice Beach Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Warehouse Score": {
+      "all": [
+        "Flip Tricks",
+        "Grab Tricks",
+        "Grind Tricks",
+        "Manual Tricks",
+        "Lip Tricks",
+        "Reverts",
+        "Special Tricks",
+        "Wallrides"
+      ]
+    },
+    "Challenge: Step Right Up": [],
+    "@Secret_Lights [30300519]": [],
+    "Challenge: Gross": null,
+    "Challenge: BEEP BEEP": [],
+    "Challenge: Visionary": [],
+    "Challenge: Downhill Jam \"Hard\"": [],
+    "Challenge: Downhill Jam Par": [],
+    "Challenge: Downtown \"Hard\"": [],
+    "Challenge: Downtown Par": [],
+    "Challenge: Hangar \"Hard\"": [],
+    "Challenge: Hangar Par": [],
+    "Challenge: Mall \"Hard\"": [],
+    "Challenge: Mall Par": [],
+    "Challenge: NY City \"Hard\"": [],
+    "Challenge: NY City Par": [],
+    "Challenge: Philadelphia \"Hard\"": [],
+    "Challenge: Philadelphia Par": [],
+    "Challenge: School \"Hard\"": [],
+    "Challenge: School Par": [],
+    "Challenge: School II \"Hard\"": [],
+    "Challenge: School II Par": [],
+    "Challenge: Hard-y Har Har": [],
+    "Challenge: Par for the Course": [],
+    "Challenge: Hard-ly Fair": [],
+    "Challenge: Speedrunner": [],
+    "Challenge: Streets \"Hard\"": [],
+    "Challenge: Streets Par": [],
+    "Challenge: Venice Beach \"Hard\"": [],
+    "Challenge: Venice Beach Par": [],
+    "Challenge: Warehouse \"Hard\"": [],
+    "Challenge: Warehouse Par": [],
+    "Challenge: Overpass": { "all": ["Manual Tricks", "Reverts"] },
+    "Challenge: Hydroplaning": "Manual Tricks",
+    "Challenge: T-Sky Fly": "Grind Tricks",
+    "Challenge: Combo Grinder": [],
+    "Challenge: Rollin' Pool": { "all": ["Manual Tricks", "Reverts"] },
+    "Challenge: Huge Ditch": [],
+    "Challenge: All of the Lights": "Manual Tricks",
+    "Challenge: Pushed to the Ledge": "Manual Tricks",
+    "Challenge: Railing Channel": "Manual Tricks",
+    "Challenge: Rollin' The Hill": "Reverts",
+    "Challenge: Teleporter? What?": "Manual Tricks",
+    "Challenge: Down and Around": "Manual Tricks",
+    "Challenge: Stairway Down": { "all": ["Manual Tricks", "Wallrides"] },
+    "Challenge: Rollin' Deck": "Manual Tricks",
+    "Challenge: Uphill Both Ways": "Manual Tricks",
+    "Challenge: Windy Walkway": "Manual Tricks",
+    "Challenge: Spiral Fountain": "Manual Tricks",
+    "Challenge: Oh Holy Pipe": { "any": ["Manual Tricks", "Wallrides"] },
+    "Challenge: Nice Friggin View": [],
+    "Challenge: Cold Breeze": { "all": ["Manual Tricks", "Reverts"] },
+    "Challenge: Benched": { "all": ["Grind Tricks", "Manual Tricks"] },
+    "Challenge: 2 Rail 4 Me": "Manual Tricks",
+    "Challenge: Re-Re-Rebar": "Manual Tricks",
+    "Challenge: Post-Statue": [],
+    "Challenge: Curbin' Pole": [],
+    "Challenge: Cross The Skatestreet": [],
+    "Challenge: Doubled Over": "Manual Tricks",
+    "Challenge: Banana Bandana": { "all": ["Grind Tricks", "Manual Tricks"] },
+    "Challenge: Go! All! The! Way!": [],
+    "Challenge: Corner Hopper": { "stats": { "Speed": 7, "Ollie": 4 } },
+    "Challenge: Intersectional": [],
+    "Challenge: Tour the Riviera": { "all": ["Manual Tricks", "Reverts"] },
+    "Challenge: Snack Time": "Manual Tricks",
+    "Challenge: Flyin' Wheelie": "Manual Tricks",
+    "Challenge: Railing Kill": "Manual Tricks",
+    "Challenge: Surfin' in the Pool": { "all": ["Manual Tricks", "Reverts"] },
+    "Challenge: From the Roof!": { "all": ["Grind Tricks", "Manual Tricks"] },
+    "@Reynolds_Combo_Downhill [30300621]": [],
+    "@Reynolds_Combo_Downtown [30300622]": [],
+    "@Reynolds_Combo_Hangar [30300623]": [],
+    "@Reynolds_Combo_Mall [30300624]": [],
+    "@Reynolds_Combo_NYC [30300625]": [],
+    "@Reynolds_Combo_Philadelphia [30300626]": [],
+    "@Reynolds_Combo_School [30300627]": [],
+    "@Reynolds_Combo_School2 [30300628]": [],
+    "@Reynolds_Combo_Streets [30300629]": [],
+    "@Reynolds_Combo_Venice [30300630]": [],
+    "@Reynolds_Combo_Warehouse [30300631]": [],
+    "Challenge: Andrew Reynolds - 5 for 1": [],
+    "Challenge: Andrew Reynolds - Combination Lock": [],
+    "Challenge: Andrew Reynolds - Sweet Sickness": [],
+    "Challenge: Andrew Reynolds - The Sickness": [],
+    "Challenge: Andrew Reynolds - Stat Points!": [],
+    "@Reynolds_ScoreSICK_Downhill [30300637]": [],
+    "@Reynolds_ScoreSICK_Downtown [30300638]": [],
+    "@Reynolds_ScoreSICK_Hangar [30300639]": [],
+    "@Reynolds_ScoreSICK_Mall [30300640]": [],
+    "@Reynolds_ScoreSICK_NYC [30300641]": [],
+    "@Reynolds_ScoreSICK_Philadelphia [30300642]": [],
+    "@Reynolds_ScoreSICK_School [30300643]": [],
+    "@Reynolds_ScoreSICK_School2 [30300644]": [],
+    "@Reynolds_ScoreSICK_Streets [30300645]": [],
+    "@Reynolds_ScoreSICK_Venice [30300646]": [],
+    "@Reynolds_ScoreSICK_Warehouse [30300647]": [],
+    "@Reynolds_ComboPlay [30300648]": [],
+    "Challenge: Andrew Reynolds - Specialty Skater": {
+      "all": ["Flip Tricks", "Grind Tricks", "Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Fandangle": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Danglin'": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Hardflip Late Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Hard 'n' Late": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Nosegrab 5-0": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Grab 'n' Slide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Quad Heelflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - 4 Legs Good": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - On the Grind": [],
+    "Challenge: Andrew Reynolds - Grinding Out": [],
+    "@Reynolds_BullringGrind [30300660]": [],
+    "@Reynolds_BurnsideGrind [30300661]": [],
+    "@Reynolds_ChopperDropGrind [30300662]": [],
+    "@Reynolds_DownhillGrind [30300663]": [],
+    "@Reynolds_DowntownGrind [30300664]": [],
+    "@Reynolds_HangarGrind [30300665]": [],
+    "@Reynolds_MallGrind [30300666]": [],
+    "@Reynolds_MarseilleGrind [30300667]": [],
+    "@Reynolds_NYCGrind [30300668]": [],
+    "@Reynolds_PhiladelphiaGrind [30300669]": [],
+    "@Reynolds_RoswellGrind [30300670]": [],
+    "@Reynolds_School2Grind [30300671]": [],
+    "@Reynolds_SchoolGrind [30300672]": [],
+    "@Reynolds_SkateGrind [30300673]": [],
+    "@Reynolds_SkateHeavenGrind [30300674]": [],
+    "@Reynolds_SkateStreetGrind [30300675]": [],
+    "@Reynolds_StreetsGrind [30300676]": [],
+    "@Reynolds_VeniceGrind [30300677]": [],
+    "@Reynolds_WarehouseGrind [30300678]": [],
+    "Challenge: Andrew Reynolds - To the Streets": [],
+    "Challenge: Andrew Reynolds - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Big Boy Combo": "Manual Tricks",
+    "Challenge: Andrew Reynolds - Huge Combo": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Andrew Reynolds - Street Specialist": null,
+    "@Aori_ComboPlay [30300684]": [],
+    "Challenge: Aori Nishimura - Go for the Gold": [],
+    "@Aori_MedalGold_Bullring [30300686]": [],
+    "@Aori_MedalGold_Burnside [30300687]": [],
+    "@Aori_MedalGold_Marseille [30300688]": [],
+    "@Aori_MedalGold_Roswell [30300689]": [],
+    "@Aori_MedalGold_Skate [30300690]": [],
+    "@Aori_MedalGold_Street [30300691]": [],
+    "Challenge: Aori Nishimura - Original Competition": [],
+    "@Aori_MedalTHPS1_Burnside [30300693]": [],
+    "@Aori_MedalTHPS1_Roswell [30300694]": [],
+    "@Aori_MedalTHPS1_Skate [30300695]": [],
+    "Challenge: Aori Nishimura - Sweet Sickness": [],
+    "Challenge: Aori Nishimura - The Sickness": [],
+    "Challenge: Aori Nishimura - Stat Points!": [],
+    "@Aori_ScoreSICK_Downhill [30300699]": [],
+    "@Aori_ScoreSICK_Downtown [30300700]": [],
+    "@Aori_ScoreSICK_Hangar [30300701]": [],
+    "@Aori_ScoreSICK_Mall [30300702]": [],
+    "@Aori_ScoreSICK_NYC [30300703]": [],
+    "@Aori_ScoreSICK_Philadelphia [30300704]": [],
+    "@Aori_ScoreSICK_School [30300705]": [],
+    "@Aori_ScoreSICK_School2 [30300706]": [],
+    "@Aori_ScoreSICK_Streets [30300707]": [],
+    "@Aori_ScoreSICK_Venice [30300708]": [],
+    "@Aori_ScoreSICK_Warehouse [30300709]": [],
+    "Challenge: Aori Nishimura - Special Indulgence": {
+      "all": [
+        { "all": ["Lip Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        "Manual Tricks"
+      ]
+    },
+    "Challenge: Aori Nishimura - Heelflip Darkslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - The Darkslide Rises": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - Shove-It Tailgrab Airwalk": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - Grabwalk": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - Hardflip BS Nose Pick": {
+      "all": ["Lip Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - Nosey": {
+      "all": ["Lip Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - 5-0 Overturn": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - Turned Over": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - On the Grind": [],
+    "Challenge: Aori Nishimura - Grinding Out": [],
+    "@Aori_BullringGrind [30300721]": [],
+    "@Aori_BurnsideGrind [30300722]": [],
+    "@Aori_ChopperDropGrind [30300723]": [],
+    "@Aori_DownhillGrind [30300724]": [],
+    "@Aori_DowntownGrind [30300725]": [],
+    "@Aori_HangarGrind [30300726]": [],
+    "@Aori_MallGrind [30300727]": [],
+    "@Aori_MarseilleGrind [30300728]": [],
+    "@Aori_NYCGrind [30300729]": [],
+    "@Aori_PhiladelphiaGrind [30300730]": [],
+    "@Aori_RoswellGrind [30300731]": [],
+    "@Aori_School2Grind [30300732]": [],
+    "@Aori_SchoolGrind [30300733]": [],
+    "@Aori_SkateGrind [30300734]": [],
+    "@Aori_SkateHeavenGrind [30300735]": [],
+    "@Aori_SkateStreetGrind [30300736]": [],
+    "@Aori_StreetsGrind [30300737]": [],
+    "@Aori_VeniceGrind [30300738]": [],
+    "@Aori_WarehouseGrind [30300739]": [],
+    "Challenge: Aori Nishimura - To the Streets": [],
+    "Challenge: Aori Nishimura - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Aori Nishimura - Truckin' Through": [],
+    "Challenge: Aori Nishimura - Blow the Horn": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Aori Nishimura - Street Specialist": null,
+    "Challenge: Bob Burnquist - 5 for 1": [],
+    "Challenge: Bob Burnquist - Combination Lock": [],
+    "@Burnquist_Combo_Downhill [30300747]": [],
+    "@Burnquist_Combo_Downtown [30300748]": [],
+    "@Burnquist_Combo_Hangar [30300749]": [],
+    "@Burnquist_Combo_Mall [30300750]": [],
+    "@Burnquist_Combo_NYC [30300751]": [],
+    "@Burnquist_Combo_Philadelphia [30300752]": [],
+    "@Burnquist_Combo_School [30300753]": [],
+    "@Burnquist_Combo_School2 [30300754]": [],
+    "@Burnquist_Combo_Streets [30300755]": [],
+    "@Burnquist_Combo_Venice [30300756]": [],
+    "@Burnquist_Combo_Warehouse [30300757]": [],
+    "@Burnquist_ComboPlay [30300758]": [],
+    "Challenge: Bob Burnquist - Sweet Sickness": [],
+    "Challenge: Bob Burnquist - The Sickness": [],
+    "Challenge: Bob Burnquist - Stat Points!": [],
+    "@Burnquist_ScoreSICK_Downhill [30300762]": [],
+    "@Burnquist_ScoreSICK_Downtown [30300763]": [],
+    "@Burnquist_ScoreSICK_Hangar [30300764]": [],
+    "@Burnquist_ScoreSICK_Mall [30300765]": [],
+    "@Burnquist_ScoreSICK_NYC [30300766]": [],
+    "@Burnquist_ScoreSICK_Philadelphia [30300767]": [],
+    "@Burnquist_ScoreSICK_School [30300768]": [],
+    "@Burnquist_ScoreSICK_School2 [30300769]": [],
+    "@Burnquist_ScoreSICK_Streets [30300770]": [],
+    "@Burnquist_ScoreSICK_Venice [30300771]": [],
+    "@Burnquist_ScoreSICK_Warehouse [30300772]": [],
+    "Challenge: Bob Burnquist - Specialty Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Bob Burnquist - Kickflip Superman": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - Superflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - One Foot Smith": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - In a Smithy": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - Racket Air": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - Racketeering": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - BS Lein Tailslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - Lein and Mean": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bob Burnquist - Vertical Integration": [],
+    "Challenge: Bob Burnquist - Verticality": [],
+    "Challenge: Bob Burnquist - Big Vert Energy": {
+      "all": ["Reverts"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Bob Burnquist - Painting the Halfpipe": {
+      "all": ["Reverts", "Grab Tricks"]
+    },
+    "Challenge: Bob Burnquist - Crash the Party": [],
+    "Challenge: Bob Burnquist - Completely Over It": {
+      "all": ["Reverts", "Special Tricks"],
+      "any": ["Flip Tricks", "Grab Tricks"]
+    },
+    "Challenge: Bob Burnquist - Vert Specialist": "Reverts",
+    "@Burnquist_BullringVert [30300789]": [],
+    "@Burnquist_BurnsideVert [30300790]": [],
+    "@Burnquist_ChopperDropVert [30300791]": [],
+    "@Burnquist_DownhillVert [30300792]": [],
+    "@Burnquist_DowntownVert [30300793]": [],
+    "@Burnquist_HangarVert [30300794]": [],
+    "@Burnquist_MallVert [30300795]": [],
+    "@Burnquist_MarseilleVert [30300796]": [],
+    "@Burnquist_NYCVert [30300797]": [],
+    "@Burnquist_PhiladelphiaVert [30300798]": [],
+    "@Burnquist_RoswellVert [30300799]": [],
+    "@Burnquist_School2Vert [30300800]": [],
+    "@Burnquist_SchoolVert [30300801]": [],
+    "@Burnquist_SkateHeavenVert [30300802]": [],
+    "@Burnquist_SkateStreetVert [30300803]": [],
+    "@Burnquist_SkateVert [30300804]": [],
+    "@Burnquist_StreetsVert [30300805]": [],
+    "@Burnquist_VeniceVert [30300806]": [],
+    "@Burnquist_WarehouseVert [30300807]": [],
+    "Challenge: Bucky Lasek - Go for the Gold": [],
+    "@Bucky_MedalGold_Bullring [30300809]": [],
+    "@Bucky_MedalGold_Burnside [30300810]": [],
+    "@Bucky_MedalGold_Marseille [30300811]": [],
+    "@Bucky_MedalGold_Roswell [30300812]": [],
+    "@Bucky_MedalGold_Skate [30300813]": [],
+    "@Bucky_MedalGold_Street [30300814]": [],
+    "Challenge: Bucky Lasek - Original Competition": [],
+    "@Bucky_MedalTHPS1_Burnside [30300816]": [],
+    "@Bucky_MedalTHPS1_Roswell [30300817]": [],
+    "@Bucky_MedalTHPS1_Skate [30300818]": [],
+    "@Bucky_ComboPlay [30300819]": [],
+    "Challenge: Bucky Lasek - Sweet Sickness": [],
+    "Challenge: Bucky Lasek - The Sickness": [],
+    "Challenge: Bucky Lasek - Stat Points!": [],
+    "@Bucky_ScoreSICK_Downhill [30300823]": [],
+    "@Bucky_ScoreSICK_Downtown [30300824]": [],
+    "@Bucky_ScoreSICK_Hangar [30300825]": [],
+    "@Bucky_ScoreSICK_Mall [30300826]": [],
+    "@Bucky_ScoreSICK_NYC [30300827]": [],
+    "@Bucky_ScoreSICK_Philadelphia [30300828]": [],
+    "@Bucky_ScoreSICK_School [30300829]": [],
+    "@Bucky_ScoreSICK_School2 [30300830]": [],
+    "@Bucky_ScoreSICK_Streets [30300831]": [],
+    "@Bucky_ScoreSICK_Venice [30300832]": [],
+    "@Bucky_ScoreSICK_Warehouse [30300833]": [],
+    "Challenge: Bucky Lasek - Specialty Skater": {
+      "all": [
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Bucky Lasek - The Big Hitter": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Hittin' it Big": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Shove-It Tailgrab Airwalk": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Grabwalk": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Heelflip Darkslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - The Darkslide Rises": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Misty Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Misty-fied": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Bucky Lasek - Vertical Integration": [],
+    "Challenge: Bucky Lasek - Verticality": [],
+    "Challenge: Bucky Lasek - Big Vert Energy": {
+      "all": ["Reverts"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Bucky Lasek - Painting the Halfpipe": {
+      "all": ["Reverts", "Grab Tricks"]
+    },
+    "Challenge: Bucky Lasek - Ready for Launch": [],
+    "Challenge: Bucky Lasek - Big Apple, Big Air": {
+      "all": ["Reverts", "Special Tricks"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Bucky Lasek - Vert Specialist": "Reverts",
+    "@Bucky_BullringVert [30300850]": [],
+    "@Bucky_BurnsideVert [30300851]": [],
+    "@Bucky_ChopperDropVert [30300852]": [],
+    "@Bucky_DownhillVert [30300853]": [],
+    "@Bucky_DowntownVert [30300854]": [],
+    "@Bucky_HangarVert [30300855]": [],
+    "@Bucky_MallVert [30300856]": [],
+    "@Bucky_MarseilleVert [30300857]": [],
+    "@Bucky_NYCVert [30300858]": [],
+    "@Bucky_PhiladelphiaVert [30300859]": [],
+    "@Bucky_RoswellVert [30300860]": [],
+    "@Bucky_School2Vert [30300861]": [],
+    "@Bucky_SchoolVert [30300862]": [],
+    "@Bucky_SkateHeavenVert [30300863]": [],
+    "@Bucky_SkateStreetVert [30300864]": [],
+    "@Bucky_SkateVert [30300865]": [],
+    "@Bucky_StreetsVert [30300866]": [],
+    "@Bucky_VeniceVert [30300867]": [],
+    "@Bucky_WarehouseVert [30300868]": [],
+    "Challenge: Chad Muska - Go for the Gold": [],
+    "@Muska_MedalGold_Bullring [30300870]": [],
+    "@Muska_MedalGold_Burnside [30300871]": [],
+    "@Muska_MedalGold_Marseille [30300872]": [],
+    "@Muska_MedalGold_Roswell [30300873]": [],
+    "@Muska_MedalGold_Skate [30300874]": [],
+    "@Muska_MedalGold_Street [30300875]": [],
+    "Challenge: Chad Muska - All New Competition": [],
+    "@Muska_MedalTHPS2_Bullring [30300877]": [],
+    "@Muska_MedalTHPS2_Marseille [30300878]": [],
+    "@Muska_MedalTHPS2_Street [30300879]": [],
+    "Challenge: Chad Muska - Sweet Sickness": [],
+    "Challenge: Chad Muska - The Sickness": [],
+    "Challenge: Chad Muska - Stat Points!": [],
+    "@Muska_ScoreSICK_Downhill [30300883]": [],
+    "@Muska_ScoreSICK_Downtown [30300884]": [],
+    "@Muska_ScoreSICK_Hangar [30300885]": [],
+    "@Muska_ScoreSICK_Mall [30300886]": [],
+    "@Muska_ScoreSICK_NYC [30300887]": [],
+    "@Muska_ScoreSICK_Philadelphia [30300888]": [],
+    "@Muska_ScoreSICK_School [30300889]": [],
+    "@Muska_ScoreSICK_School2 [30300890]": [],
+    "@Muska_ScoreSICK_Streets [30300891]": [],
+    "@Muska_ScoreSICK_Venice [30300892]": [],
+    "@Muska_ScoreSICK_Warehouse [30300893]": [],
+    "@Muska_ComboPlay [30300894]": [],
+    "Challenge: Chad Muska - Specialty Skater": {
+      "all": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Chad Muska - Hurricane": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - Watch out Miami": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - Weddle Backflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - Weddlin' Kids!": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - Muska Nose Manual": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - On the Nose": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - Quad Heelflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - 4 Legs Good": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - On the Grind": [],
+    "Challenge: Chad Muska - Grinding Out": [],
+    "@Muska_BullringGrind [30300906]": [],
+    "@Muska_BurnsideGrind [30300907]": [],
+    "@Muska_ChopperDropGrind [30300908]": [],
+    "@Muska_DownhillGrind [30300909]": [],
+    "@Muska_DowntownGrind [30300910]": [],
+    "@Muska_HangarGrind [30300911]": [],
+    "@Muska_MallGrind [30300912]": [],
+    "@Muska_MarseilleGrind [30300913]": [],
+    "@Muska_NYCGrind [30300914]": [],
+    "@Muska_PhiladelphiaGrind [30300915]": [],
+    "@Muska_RoswellGrind [30300916]": [],
+    "@Muska_School2Grind [30300917]": [],
+    "@Muska_SchoolGrind [30300918]": [],
+    "@Muska_SkateGrind [30300919]": [],
+    "@Muska_SkateHeavenGrind [30300920]": [],
+    "@Muska_SkateStreetGrind [30300921]": [],
+    "@Muska_StreetsGrind [30300922]": [],
+    "@Muska_VeniceGrind [30300923]": [],
+    "@Muska_WarehouseGrind [30300924]": [],
+    "Challenge: Chad Muska - To the Streets": [],
+    "Challenge: Chad Muska - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Chad Muska - Hittin' the Gym": [],
+    "Challenge: Chad Muska - Locked-On": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Chad Muska - Street Specialist": null,
+    "Challenge: Elissa Steamer - Go for the Gold": [],
+    "@Elissa_MedalGold_Bullring [30300931]": [],
+    "@Elissa_MedalGold_Burnside [30300932]": [],
+    "@Elissa_MedalGold_Marseille [30300933]": [],
+    "@Elissa_MedalGold_Roswell [30300934]": [],
+    "@Elissa_MedalGold_Skate [30300935]": [],
+    "@Elissa_MedalGold_Street [30300936]": [],
+    "Challenge: Elissa Steamer - Original Competition": [],
+    "@Elissa_MedalTHPS1_Burnside [30300938]": [],
+    "@Elissa_MedalTHPS1_Roswell [30300939]": [],
+    "@Elissa_MedalTHPS1_Skate [30300940]": [],
+    "Challenge: Elissa Steamer - Sweet Sickness": [],
+    "Challenge: Elissa Steamer - The Sickness": [],
+    "Challenge: Elissa Steamer - Stat Points!": [],
+    "@Elissa_ScoreSICK_Downhill [30300944]": [],
+    "@Elissa_ScoreSICK_Downtown [30300945]": [],
+    "@Elissa_ScoreSICK_Hangar [30300946]": [],
+    "@Elissa_ScoreSICK_Mall [30300947]": [],
+    "@Elissa_ScoreSICK_NYC [30300948]": [],
+    "@Elissa_ScoreSICK_Philadelphia [30300949]": [],
+    "@Elissa_ScoreSICK_School [30300950]": [],
+    "@Elissa_ScoreSICK_School2 [30300951]": [],
+    "@Elissa_ScoreSICK_Streets [30300952]": [],
+    "@Elissa_ScoreSICK_Venice [30300953]": [],
+    "@Elissa_ScoreSICK_Warehouse [30300954]": [],
+    "@Elissa_ComboPlay [30300955]": [],
+    "Challenge: Elissa Steamer - One Foot Smith": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - In a Smithy": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Specialty Skater": {
+      "all": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Elissa Steamer - Hospital Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Hospitalized": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Indy Backflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Heels-over-Head": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Frigid Bluntslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Put it Bluntly": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - On the Grind": [],
+    "Challenge: Elissa Steamer - Grinding Out": [],
+    "@Elissa_BullringGrind [30300967]": [],
+    "@Elissa_BurnsideGrind [30300968]": [],
+    "@Elissa_ChopperDropGrind [30300969]": [],
+    "@Elissa_DownhillGrind [30300970]": [],
+    "@Elissa_DowntownGrind [30300971]": [],
+    "@Elissa_HangarGrind [30300972]": [],
+    "@Elissa_MallGrind [30300973]": [],
+    "@Elissa_MarseilleGrind [30300974]": [],
+    "@Elissa_NYCGrind [30300975]": [],
+    "@Elissa_PhiladelphiaGrind [30300976]": [],
+    "@Elissa_RoswellGrind [30300977]": [],
+    "@Elissa_School2Grind [30300978]": [],
+    "@Elissa_SchoolGrind [30300979]": [],
+    "@Elissa_SkateGrind [30300980]": [],
+    "@Elissa_SkateHeavenGrind [30300981]": [],
+    "@Elissa_SkateStreetGrind [30300982]": [],
+    "@Elissa_StreetsGrind [30300983]": [],
+    "@Elissa_VeniceGrind [30300984]": [],
+    "@Elissa_WarehouseGrind [30300985]": [],
+    "Challenge: Elissa Steamer - To the Streets": [],
+    "Challenge: Elissa Steamer - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Elissa Steamer - Spiraling Out of Control": [],
+    "Challenge: Elissa Steamer - Hop On, Hop Off": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Elissa Steamer - Street Specialist": null,
+    "Challenge: Eric Koston - Go for the Gold": [],
+    "@Koston_MedalGold_Bullring [30300992]": [],
+    "@Koston_MedalGold_Burnside [30300993]": [],
+    "@Koston_MedalGold_Marseille [30300994]": [],
+    "@Koston_MedalGold_Roswell [30300995]": [],
+    "@Koston_MedalGold_Skate [30300996]": [],
+    "@Koston_MedalGold_Street [30300997]": [],
+    "Challenge: Eric Koston - Original Competition": [],
+    "@Koston_MedalTHPS1_Burnside [30300999]": [],
+    "@Koston_MedalTHPS1_Roswell [30301000]": [],
+    "@Koston_MedalTHPS1_Skate [30301001]": [],
+    "Challenge: Eric Koston - Sweet Sickness": [],
+    "Challenge: Eric Koston - The Sickness": [],
+    "Challenge: Eric Koston - Stat Points!": [],
+    "@Koston_ScoreSICK_Downhill [30301005]": [],
+    "@Koston_ScoreSICK_Downtown [30301006]": [],
+    "@Koston_ScoreSICK_Hangar [30301007]": [],
+    "@Koston_ScoreSICK_Mall [30301008]": [],
+    "@Koston_ScoreSICK_NYC [30301009]": [],
+    "@Koston_ScoreSICK_Philadelphia [30301010]": [],
+    "@Koston_ScoreSICK_School [30301011]": [],
+    "@Koston_ScoreSICK_School2 [30301012]": [],
+    "@Koston_ScoreSICK_Streets [30301013]": [],
+    "@Koston_ScoreSICK_Venice [30301014]": [],
+    "@Koston_ScoreSICK_Warehouse [30301015]": [],
+    "@Koston_ComboPlay [30301016]": [],
+    "Challenge: Eric Koston - Specialty Skater": {
+      "all": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Eric Koston - Fandangle": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Danglin'": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Hurricane": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Watch out Miami": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Indy Frontflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Head-over-Heels": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Pizza Guy": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Pizza's Here": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - On the Grind": [],
+    "Challenge: Eric Koston - Grinding Out": [],
+    "@Koston_BullringGrind [30301028]": [],
+    "@Koston_BurnsideGrind [30301029]": [],
+    "@Koston_ChopperDropGrind [30301030]": [],
+    "@Koston_DownhillGrind [30301031]": [],
+    "@Koston_DowntownGrind [30301032]": [],
+    "@Koston_HangarGrind [30301033]": [],
+    "@Koston_MallGrind [30301034]": [],
+    "@Koston_MarseilleGrind [30301035]": [],
+    "@Koston_NYCGrind [30301036]": [],
+    "@Koston_PhiladelphiaGrind [30301037]": [],
+    "@Koston_RoswellGrind [30301038]": [],
+    "@Koston_School2Grind [30301039]": [],
+    "@Koston_SchoolGrind [30301040]": [],
+    "@Koston_SkateGrind [30301041]": [],
+    "@Koston_SkateHeavenGrind [30301042]": [],
+    "@Koston_SkateStreetGrind [30301043]": [],
+    "@Koston_StreetsGrind [30301044]": [],
+    "@Koston_VeniceGrind [30301045]": [],
+    "@Koston_WarehouseGrind [30301046]": [],
+    "Challenge: Eric Koston - To the Streets": [],
+    "Challenge: Eric Koston - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Eric Koston - Build a Bridge and...": [],
+    "Challenge: Eric Koston - Get Over It": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Eric Koston - Street Specialist": null,
+    "@Rowley_Combo_Downhill [30301052]": [],
+    "@Rowley_Combo_Downtown [30301053]": [],
+    "@Rowley_Combo_Hangar [30301054]": [],
+    "@Rowley_Combo_Mall [30301055]": [],
+    "@Rowley_Combo_NYC [30301056]": [],
+    "@Rowley_Combo_Philadelphia [30301057]": [],
+    "@Rowley_Combo_School [30301058]": [],
+    "@Rowley_Combo_School2 [30301059]": [],
+    "@Rowley_Combo_Streets [30301060]": [],
+    "@Rowley_Combo_Venice [30301061]": [],
+    "@Rowley_Combo_Warehouse [30301062]": [],
+    "Challenge: Geoff Rowley - 5 for 1": [],
+    "Challenge: Geoff Rowley - Combination Lock": [],
+    "Challenge: Geoff Rowley - Sweet Sickness": [],
+    "Challenge: Geoff Rowley - The Sickness": [],
+    "Challenge: Geoff Rowley - Stat Points!": [],
+    "@Rowley_ScoreSICK_Downhill [30301068]": [],
+    "@Rowley_ScoreSICK_Downtown [30301069]": [],
+    "@Rowley_ScoreSICK_Hangar [30301070]": [],
+    "@Rowley_ScoreSICK_Mall [30301071]": [],
+    "@Rowley_ScoreSICK_NYC [30301072]": [],
+    "@Rowley_ScoreSICK_Philadelphia [30301073]": [],
+    "@Rowley_ScoreSICK_School [30301074]": [],
+    "@Rowley_ScoreSICK_School2 [30301075]": [],
+    "@Rowley_ScoreSICK_Streets [30301076]": [],
+    "@Rowley_ScoreSICK_Venice [30301077]": [],
+    "@Rowley_ScoreSICK_Warehouse [30301078]": [],
+    "@Rowley_ComboPlay [30301079]": [],
+    "Challenge: Geoff Rowley - Specialty Skater": {
+      "all": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Geoff Rowley - Beni Fingerflip Crooks": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Goodbye Beni": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Casper Flip 360 Flip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Casper!!": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Half Flip Casper": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Casper...?": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Rowley Darkslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Darksliders": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - On the Grind": [],
+    "Challenge: Geoff Rowley - Grinding Out": [],
+    "@Rowley_BullringGrind [30301091]": [],
+    "@Rowley_BurnsideGrind [30301092]": [],
+    "@Rowley_ChopperDropGrind [30301093]": [],
+    "@Rowley_DownhillGrind [30301094]": [],
+    "@Rowley_DowntownGrind [30301095]": [],
+    "@Rowley_HangarGrind [30301096]": [],
+    "@Rowley_MallGrind [30301097]": [],
+    "@Rowley_MarseilleGrind [30301098]": [],
+    "@Rowley_NYCGrind [30301099]": [],
+    "@Rowley_PhiladelphiaGrind [30301100]": [],
+    "@Rowley_RoswellGrind [30301101]": [],
+    "@Rowley_School2Grind [30301102]": [],
+    "@Rowley_SchoolGrind [30301103]": [],
+    "@Rowley_SkateGrind [30301104]": [],
+    "@Rowley_SkateHeavenGrind [30301105]": [],
+    "@Rowley_SkateStreetGrind [30301106]": [],
+    "@Rowley_StreetsGrind [30301107]": [],
+    "@Rowley_VeniceGrind [30301108]": [],
+    "@Rowley_WarehouseGrind [30301109]": [],
+    "Challenge: Geoff Rowley - To the Streets": [],
+    "Challenge: Geoff Rowley - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Geoff Rowley - The Windy Walkway": [],
+    "Challenge: Geoff Rowley - The Long Way Down": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Geoff Rowley - Street Specialist": null,
+    "Challenge: Jamie Thomas - Go for the Gold": [],
+    "@Jamie_MedalGold_Bullring [30301116]": [],
+    "@Jamie_MedalGold_Burnside [30301117]": [],
+    "@Jamie_MedalGold_Marseille [30301118]": [],
+    "@Jamie_MedalGold_Roswell [30301119]": [],
+    "@Jamie_MedalGold_Skate [30301120]": [],
+    "@Jamie_MedalGold_Street [30301121]": [],
+    "Challenge: Jamie Thomas - All New Competition": [],
+    "@Jamie_MedalTHPS2_Bullring [30301123]": [],
+    "@Jamie_MedalTHPS2_Marseille [30301124]": [],
+    "@Jamie_MedalTHPS2_Street [30301125]": [],
+    "Challenge: Jamie Thomas - Sweet Sickness": [],
+    "Challenge: Jamie Thomas - The Sickness": [],
+    "Challenge: Jamie Thomas - Stat Points!": [],
+    "@Jamie_ScoreSICK_Downhill [30301129]": [],
+    "@Jamie_ScoreSICK_Downtown [30301130]": [],
+    "@Jamie_ScoreSICK_Hangar [30301131]": [],
+    "@Jamie_ScoreSICK_Mall [30301132]": [],
+    "@Jamie_ScoreSICK_NYC [30301133]": [],
+    "@Jamie_ScoreSICK_Philadelphia [30301134]": [],
+    "@Jamie_ScoreSICK_School [30301135]": [],
+    "@Jamie_ScoreSICK_School2 [30301136]": [],
+    "@Jamie_ScoreSICK_Streets [30301137]": [],
+    "@Jamie_ScoreSICK_Venice [30301138]": [],
+    "@Jamie_ScoreSICK_Warehouse [30301139]": [],
+    "@Jamie_ComboPlay [30301140]": [],
+    "Challenge: Jamie Thomas - 1 Foot, 1 Wheel": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - Wheelin": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - 540 Flip": {
+      "any": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Jamie Thomas - Flipped Around": {
+      "any": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Jamie Thomas - Specialty Skater": {
+      "all": [
+        {
+          "any": [
+            { "all": ["Grab Tricks", "Special Tricks"] },
+            { "all": ["Flip Tricks", "Special Tricks"] }
+          ]
+        },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Jamie Thomas - Beni Fingerflip Crooks": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - Goodbye Beni": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - Indy Backflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - Heels-over-Head": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - On the Grind": [],
+    "Challenge: Jamie Thomas - Grinding Out": [],
+    "@Jamie_BullringGrind [30301152]": [],
+    "@Jamie_BurnsideGrind [30301153]": [],
+    "@Jamie_ChopperDropGrind [30301154]": [],
+    "@Jamie_DownhillGrind [30301155]": [],
+    "@Jamie_DowntownGrind [30301156]": [],
+    "@Jamie_HangarGrind [30301157]": [],
+    "@Jamie_MallGrind [30301158]": [],
+    "@Jamie_MarseilleGrind [30301159]": [],
+    "@Jamie_NYCGrind [30301160]": [],
+    "@Jamie_PhiladelphiaGrind [30301161]": [],
+    "@Jamie_RoswellGrind [30301162]": [],
+    "@Jamie_School2Grind [30301163]": [],
+    "@Jamie_SchoolGrind [30301164]": [],
+    "@Jamie_SkateGrind [30301165]": [],
+    "@Jamie_SkateHeavenGrind [30301166]": [],
+    "@Jamie_SkateStreetGrind [30301167]": [],
+    "@Jamie_StreetsGrind [30301168]": [],
+    "@Jamie_VeniceGrind [30301169]": [],
+    "@Jamie_WarehouseGrind [30301170]": [],
+    "Challenge: Jamie Thomas - To the Streets": [],
+    "Challenge: Jamie Thomas - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Jamie Thomas - 'Round the Fountain": [],
+    "Challenge: Jamie Thomas - Taking a Dip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Jamie Thomas - Street Specialist": null,
+    "@Kareem_Combo_Downhill [30301176]": [],
+    "@Kareem_Combo_Downtown [30301177]": [],
+    "@Kareem_Combo_Hangar [30301178]": [],
+    "@Kareem_Combo_Mall [30301179]": [],
+    "@Kareem_Combo_NYC [30301180]": [],
+    "@Kareem_Combo_Philadelphia [30301181]": [],
+    "@Kareem_Combo_School [30301182]": [],
+    "@Kareem_Combo_School2 [30301183]": [],
+    "@Kareem_Combo_Streets [30301184]": [],
+    "@Kareem_Combo_Venice [30301185]": [],
+    "@Kareem_Combo_Warehouse [30301186]": [],
+    "Challenge: Kareem Campbell - 5 for 1": [],
+    "Challenge: Kareem Campbell - Combination Lock": [],
+    "Challenge: Kareem Campbell - Sweet Sickness": [],
+    "Challenge: Kareem Campbell - The Sickness": [],
+    "Challenge: Kareem Campbell - Stat Points!": [],
+    "@Kareem_ScoreSICK_Downhill [30301192]": [],
+    "@Kareem_ScoreSICK_Downtown [30301193]": [],
+    "@Kareem_ScoreSICK_Hangar [30301194]": [],
+    "@Kareem_ScoreSICK_Mall [30301195]": [],
+    "@Kareem_ScoreSICK_NYC [30301196]": [],
+    "@Kareem_ScoreSICK_Philadelphia [30301197]": [],
+    "@Kareem_ScoreSICK_School [30301198]": [],
+    "@Kareem_ScoreSICK_School2 [30301199]": [],
+    "@Kareem_ScoreSICK_Streets [30301200]": [],
+    "@Kareem_ScoreSICK_Venice [30301201]": [],
+    "@Kareem_ScoreSICK_Warehouse [30301202]": [],
+    "@Kareem_ComboPlay [30301203]": [],
+    "Challenge: Kareem Campbell - Specialty Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Kareem Campbell - Ghetto Bird": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - From the Ghetto": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Kickflip Backflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Kicking Back": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Frigid Bluntslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Put it Bluntly": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Nosegrind to Switch 5-0": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Switch it Up": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - On the Grind": [],
+    "Challenge: Kareem Campbell - Grinding Out": [],
+    "@Kareem_BullringGrind [30301215]": [],
+    "@Kareem_BurnsideGrind [30301216]": [],
+    "@Kareem_ChopperDropGrind [30301217]": [],
+    "@Kareem_DownhillGrind [30301218]": [],
+    "@Kareem_DowntownGrind [30301219]": [],
+    "@Kareem_HangarGrind [30301220]": [],
+    "@Kareem_MallGrind [30301221]": [],
+    "@Kareem_MarseilleGrind [30301222]": [],
+    "@Kareem_NYCGrind [30301223]": [],
+    "@Kareem_PhiladelphiaGrind [30301224]": [],
+    "@Kareem_RoswellGrind [30301225]": [],
+    "@Kareem_School2Grind [30301226]": [],
+    "@Kareem_SchoolGrind [30301227]": [],
+    "@Kareem_SkateGrind [30301228]": [],
+    "@Kareem_SkateHeavenGrind [30301229]": [],
+    "@Kareem_SkateStreetGrind [30301230]": [],
+    "@Kareem_StreetsGrind [30301231]": [],
+    "@Kareem_VeniceGrind [30301232]": [],
+    "@Kareem_WarehouseGrind [30301233]": [],
+    "Challenge: Kareem Campbell - To the Streets": [],
+    "Challenge: Kareem Campbell - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Kareem Campbell - Sculpted Combo": [],
+    "Challenge: Kareem Campbell - Fully Ramped-Up": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Kareem Campbell - Street Specialist": null,
+    "Challenge: Leo Baker - Go for the Gold": [],
+    "@Baker_MedalGold_Bullring [30301240]": [],
+    "@Baker_MedalGold_Burnside [30301241]": [],
+    "@Baker_MedalGold_Marseille [30301242]": [],
+    "@Baker_MedalGold_Roswell [30301243]": [],
+    "@Baker_MedalGold_Skate [30301244]": [],
+    "@Baker_MedalGold_Street [30301245]": [],
+    "Challenge: Leo Baker - All New Competition": [],
+    "@Baker_MedalTHPS2_Bullring [30301247]": [],
+    "@Baker_MedalTHPS2_Marseille [30301248]": [],
+    "@Baker_MedalTHPS2_Street [30301249]": [],
+    "@Baker_ComboPlay [30301250]": [],
+    "Challenge: Leo Baker - Sweet Sickness": [],
+    "Challenge: Leo Baker - The Sickness": [],
+    "Challenge: Leo Baker - Stat Points!": [],
+    "@Baker_ScoreSICK_Downhill [30301254]": [],
+    "@Baker_ScoreSICK_Downtown [30301255]": [],
+    "@Baker_ScoreSICK_Hangar [30301256]": [],
+    "@Baker_ScoreSICK_Mall [30301257]": [],
+    "@Baker_ScoreSICK_NYC [30301258]": [],
+    "@Baker_ScoreSICK_Philadelphia [30301259]": [],
+    "@Baker_ScoreSICK_School [30301260]": [],
+    "@Baker_ScoreSICK_School2 [30301261]": [],
+    "@Baker_ScoreSICK_Streets [30301262]": [],
+    "@Baker_ScoreSICK_Venice [30301263]": [],
+    "@Baker_ScoreSICK_Warehouse [30301264]": [],
+    "Challenge: Leo Baker - Lunch Special": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Leo Baker - Hang Ten Nosegrind": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - All Ten of Them": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - Kickflip One Foot Tail": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - One Foot Tailing": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - Kickflip Backflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - Kicking Back": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - Nollie Inward Heel": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - Nol-in-Heel": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - On the Grind": [],
+    "Challenge: Leo Baker - Grinding Out": [],
+    "@Baker_BullringGrind [30301276]": [],
+    "@Baker_BurnsideGrind [30301277]": [],
+    "@Baker_ChopperDropGrind [30301278]": [],
+    "@Baker_DownhillGrind [30301279]": [],
+    "@Baker_DowntownGrind [30301280]": [],
+    "@Baker_HangarGrind [30301281]": [],
+    "@Baker_MallGrind [30301282]": [],
+    "@Baker_MarseilleGrind [30301283]": [],
+    "@Baker_NYCGrind [30301284]": [],
+    "@Baker_PhiladelphiaGrind [30301285]": [],
+    "@Baker_RoswellGrind [30301286]": [],
+    "@Baker_School2Grind [30301287]": [],
+    "@Baker_SchoolGrind [30301288]": [],
+    "@Baker_SkateGrind [30301289]": [],
+    "@Baker_SkateHeavenGrind [30301290]": [],
+    "@Baker_SkateStreetGrind [30301291]": [],
+    "@Baker_StreetsGrind [30301292]": [],
+    "@Baker_VeniceGrind [30301293]": [],
+    "@Baker_WarehouseGrind [30301294]": [],
+    "Challenge: Leo Baker - To the Streets": [],
+    "Challenge: Leo Baker - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Leo Baker - Pipe It Up": [],
+    "Challenge: Leo Baker - Pipe It Down?": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leo Baker - Street Specialist": null,
+    "Challenge: Leticia Bufoni - Go for the Gold": [],
+    "@Bufoni_MedalGold_Bullring [30301301]": [],
+    "@Bufoni_MedalGold_Burnside [30301302]": [],
+    "@Bufoni_MedalGold_Marseille [30301303]": [],
+    "@Bufoni_MedalGold_Roswell [30301304]": [],
+    "@Bufoni_MedalGold_Skate [30301305]": [],
+    "@Bufoni_MedalGold_Street [30301306]": [],
+    "Challenge: Leticia Bufoni - All New Competition": [],
+    "@Bufoni_MedalTHPS2_Bullring [30301308]": [],
+    "@Bufoni_MedalTHPS2_Marseille [30301309]": [],
+    "@Bufoni_MedalTHPS2_Street [30301310]": [],
+    "@Bufoni_ComboPlay [30301311]": [],
+    "Challenge: Leticia Bufoni - Sweet Sickness": [],
+    "Challenge: Leticia Bufoni - The Sickness": [],
+    "Challenge: Leticia Bufoni - Stat Points!": [],
+    "@Bufoni_ScoreSICK_Downhill [30301315]": [],
+    "@Bufoni_ScoreSICK_Downtown [30301316]": [],
+    "@Bufoni_ScoreSICK_Hangar [30301317]": [],
+    "@Bufoni_ScoreSICK_Mall [30301318]": [],
+    "@Bufoni_ScoreSICK_NYC [30301319]": [],
+    "@Bufoni_ScoreSICK_Philadelphia [30301320]": [],
+    "@Bufoni_ScoreSICK_School [30301321]": [],
+    "@Bufoni_ScoreSICK_School2 [30301322]": [],
+    "@Bufoni_ScoreSICK_Streets [30301323]": [],
+    "@Bufoni_ScoreSICK_Venice [30301324]": [],
+    "@Bufoni_ScoreSICK_Warehouse [30301325]": [],
+    "Challenge: Leticia Bufoni - 360 Varial McTwist": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Twisted": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Especially": {
+      "all": [
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Leticia Bufoni - Full Cab Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Cabbin' Fever": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Hang Ten Nosegrind": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - All Ten of Them": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Hardflip Late Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Hard 'n' Late": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - On the Grind": [],
+    "Challenge: Leticia Bufoni - Grinding Out": [],
+    "@Bufoni_BullringGrind [30301337]": [],
+    "@Bufoni_BurnsideGrind [30301338]": [],
+    "@Bufoni_ChopperDropGrind [30301339]": [],
+    "@Bufoni_DownhillGrind [30301340]": [],
+    "@Bufoni_DowntownGrind [30301341]": [],
+    "@Bufoni_HangarGrind [30301342]": [],
+    "@Bufoni_MallGrind [30301343]": [],
+    "@Bufoni_MarseilleGrind [30301344]": [],
+    "@Bufoni_NYCGrind [30301345]": [],
+    "@Bufoni_PhiladelphiaGrind [30301346]": [],
+    "@Bufoni_RoswellGrind [30301347]": [],
+    "@Bufoni_School2Grind [30301348]": [],
+    "@Bufoni_SchoolGrind [30301349]": [],
+    "@Bufoni_SkateGrind [30301350]": [],
+    "@Bufoni_SkateHeavenGrind [30301351]": [],
+    "@Bufoni_SkateStreetGrind [30301352]": [],
+    "@Bufoni_StreetsGrind [30301353]": [],
+    "@Bufoni_VeniceGrind [30301354]": [],
+    "@Bufoni_WarehouseGrind [30301355]": [],
+    "Challenge: Leticia Bufoni - To the Streets": [],
+    "Challenge: Leticia Bufoni - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Double the Fun": [],
+    "Challenge: Leticia Bufoni - Skip the Traffic": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Leticia Bufoni - Street Specialist": null,
+    "@Lizzie_Combo_Downhill [30301361]": [],
+    "@Lizzie_Combo_Downtown [30301362]": [],
+    "@Lizzie_Combo_Hangar [30301363]": [],
+    "@Lizzie_Combo_Mall [30301364]": [],
+    "@Lizzie_Combo_NYC [30301365]": [],
+    "@Lizzie_Combo_Philadelphia [30301366]": [],
+    "@Lizzie_Combo_School [30301367]": [],
+    "@Lizzie_Combo_School2 [30301368]": [],
+    "@Lizzie_Combo_Streets [30301369]": [],
+    "@Lizzie_Combo_Venice [30301370]": [],
+    "@Lizzie_Combo_Warehouse [30301371]": [],
+    "Challenge: Lizzie Armanto - 5 for 1": [],
+    "Challenge: Lizzie Armanto - Combination Lock": [],
+    "Challenge: Lizzie Armanto - Sweet Sickness": [],
+    "Challenge: Lizzie Armanto - The Sickness": [],
+    "Challenge: Lizzie Armanto - Stat Points!": [],
+    "@Lizzie_ScoreSICK_Downhill [30301377]": [],
+    "@Lizzie_ScoreSICK_Downtown [30301378]": [],
+    "@Lizzie_ScoreSICK_Hangar [30301379]": [],
+    "@Lizzie_ScoreSICK_Mall [30301380]": [],
+    "@Lizzie_ScoreSICK_NYC [30301381]": [],
+    "@Lizzie_ScoreSICK_Philadelphia [30301382]": [],
+    "@Lizzie_ScoreSICK_School [30301383]": [],
+    "@Lizzie_ScoreSICK_School2 [30301384]": [],
+    "@Lizzie_ScoreSICK_Streets [30301385]": [],
+    "@Lizzie_ScoreSICK_Venice [30301386]": [],
+    "@Lizzie_ScoreSICK_Warehouse [30301387]": [],
+    "@Lizzie_ComboPlay [30301388]": [],
+    "Challenge: Lizzie Armanto - 360 Varial McTwist": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Twisted": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Special Trickery": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Lip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Lizzie Armanto - Crail Grind": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - From Crail to Grave": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Hoho": {
+      "all": ["Lip Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Ho-Ho-Ho": {
+      "all": ["Lip Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - 1 Foot, 1 Wheel": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Wheelin": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Parkin' It": [],
+    "Challenge: Lizzie Armanto - Double Parked": [],
+    "Challenge: Lizzie Armanto - Rollin' Grab": {
+      "all": ["Grab Tricks", "Manual Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Lippy Grabby": {
+      "all": ["Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Lizzie Armanto - Venting it Out": "Flip Tricks",
+    "Challenge: Lizzie Armanto - Hop the Bridge": "Special Tricks",
+    "Challenge: Lizzie Armanto - Park Specialist": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "@Lizzie_BullringAllAround [30301405]": [],
+    "@Lizzie_BurnsideAllAround [30301406]": [],
+    "@Lizzie_ChopperDropAllAround [30301407]": [],
+    "@Lizzie_DownhillAllAround [30301408]": [],
+    "@Lizzie_DowntownAllARound [30301409]": [],
+    "@Lizzie_HangarAllAround [30301410]": [],
+    "@Lizzie_MallAllAround [30301411]": [],
+    "@Lizzie_MarseilleAllAround [30301412]": [],
+    "@Lizzie_NYCAllAround [30301413]": [],
+    "@Lizzie_PhiladelphiaAllAround [30301414]": [],
+    "@Lizzie_RoswellAllAround [30301415]": [],
+    "@Lizzie_School2AllAround [30301416]": [],
+    "@Lizzie_SchoolAllAround [30301417]": [],
+    "@Lizzie_SkateAllAround [30301418]": [],
+    "@Lizzie_SkateHeavenAllAround [30301419]": [],
+    "@Lizzie_SkateStreetAllAround [30301420]": [],
+    "@Lizzie_StreetsAllAround [30301421]": [],
+    "@Lizzie_VeniceAllAround [30301422]": [],
+    "@Lizzie_WarehouseAllAround [30301423]": [],
+    "Challenge: Nyjah Huston - Go for the Gold": [],
+    "@Nyjah_MedalGold_Bullring [30301425]": [],
+    "@Nyjah_MedalGold_Burnside [30301426]": [],
+    "@Nyjah_MedalGold_Marseille [30301427]": [],
+    "@Nyjah_MedalGold_Roswell [30301428]": [],
+    "@Nyjah_MedalGold_Skate [30301429]": [],
+    "@Nyjah_MedalGold_Street [30301430]": [],
+    "Challenge: Nyjah Huston - Original Competition": [],
+    "@Nyjah_MedalTHPS1_Burnside [30301432]": [],
+    "@Nyjah_MedalTHPS1_Roswell [30301433]": [],
+    "@Nyjah_MedalTHPS1_Skate [30301434]": [],
+    "Challenge: Nyjah Huston - Sweet Sickness": [],
+    "Challenge: Nyjah Huston - The Sickness": [],
+    "Challenge: Nyjah Huston - Stat Points!": [],
+    "@Nyjah_ScoreSICK_Downhill [30301438]": [],
+    "@Nyjah_ScoreSICK_Downtown [30301439]": [],
+    "@Nyjah_ScoreSICK_Hangar [30301440]": [],
+    "@Nyjah_ScoreSICK_Mall [30301441]": [],
+    "@Nyjah_ScoreSICK_NYC [30301442]": [],
+    "@Nyjah_ScoreSICK_Philadelphia [30301443]": [],
+    "@Nyjah_ScoreSICK_School [30301444]": [],
+    "@Nyjah_ScoreSICK_School2 [30301445]": [],
+    "@Nyjah_ScoreSICK_Streets [30301446]": [],
+    "@Nyjah_ScoreSICK_Venice [30301447]": [],
+    "@Nyjah_ScoreSICK_Warehouse [30301448]": [],
+    "@Nyjah_ComboPlay [30301449]": [],
+    "Challenge: Nyjah Huston - 2 Special 4 Me": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Nyjah Huston - Cabflip FS Boardslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Call a Cab": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Hospital Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Hospitalized": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Quad Heelflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - 4 Legs Good": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Rusty Slide Manual": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Rusty One": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - On the Grind": [],
+    "Challenge: Nyjah Huston - Grinding Out": [],
+    "@Nyjah_BullringGrind [30301461]": [],
+    "@Nyjah_BurnsideGrind [30301462]": [],
+    "@Nyjah_ChopperDropGrind [30301463]": [],
+    "@Nyjah_DownhillGrind [30301464]": [],
+    "@Nyjah_DowntownGrind [30301465]": [],
+    "@Nyjah_HangarGrind [30301466]": [],
+    "@Nyjah_MallGrind [30301467]": [],
+    "@Nyjah_MarseilleGrind [30301468]": [],
+    "@Nyjah_NYCGrind [30301469]": [],
+    "@Nyjah_PhiladelphiaGrind [30301470]": [],
+    "@Nyjah_RoswellGrind [30301471]": [],
+    "@Nyjah_School2Grind [30301472]": [],
+    "@Nyjah_SchoolGrind [30301473]": [],
+    "@Nyjah_SkateGrind [30301474]": [],
+    "@Nyjah_SkateHeavenGrind [30301475]": [],
+    "@Nyjah_SkateStreetGrind [30301476]": [],
+    "@Nyjah_StreetsGrind [30301477]": [],
+    "@Nyjah_VeniceGrind [30301478]": [],
+    "@Nyjah_WarehouseGrind [30301479]": [],
+    "Challenge: Nyjah Huston - To the Streets": [],
+    "Challenge: Nyjah Huston - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Nyjah Huston - Feet Firmly Planted": [],
+    "Challenge: Nyjah Huston - Death Defying": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Nyjah Huston - Street Specialist": null,
+    "@Riley_Combo_Downhill [30301485]": [],
+    "@Riley_Combo_Downtown [30301486]": [],
+    "@Riley_Combo_Hangar [30301487]": [],
+    "@Riley_Combo_Mall [30301488]": [],
+    "@Riley_Combo_NYC [30301489]": [],
+    "@Riley_Combo_Philadelphia [30301490]": [],
+    "@Riley_Combo_School [30301491]": [],
+    "@Riley_Combo_School2 [30301492]": [],
+    "@Riley_Combo_Streets [30301493]": [],
+    "@Riley_Combo_Venice [30301494]": [],
+    "@Riley_Combo_Warehouse [30301495]": [],
+    "Challenge: Riley Hawk - 5 for 1": [],
+    "Challenge: Riley Hawk - Combination Lock": [],
+    "Challenge: Riley Hawk - Sweet Sickness": [],
+    "Challenge: Riley Hawk - The Sickness": [],
+    "Challenge: Riley Hawk - Stat Points!": [],
+    "@Riley_ScoreSICK_Downhill [30301501]": [],
+    "@Riley_ScoreSICK_Downtown [30301502]": [],
+    "@Riley_ScoreSICK_Hangar [30301503]": [],
+    "@Riley_ScoreSICK_Mall [30301504]": [],
+    "@Riley_ScoreSICK_NYC [30301505]": [],
+    "@Riley_ScoreSICK_Philadelphia [30301506]": [],
+    "@Riley_ScoreSICK_School [30301507]": [],
+    "@Riley_ScoreSICK_School2 [30301508]": [],
+    "@Riley_ScoreSICK_Streets [30301509]": [],
+    "@Riley_ScoreSICK_Venice [30301510]": [],
+    "@Riley_ScoreSICK_Warehouse [30301511]": [],
+    "@Riley_ComboPlay [30301512]": [],
+    "Challenge: Riley Hawk - Special Little Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Riley Hawk - Half Flip Casper": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Casper...?": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Hardflip Crail": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Hardly Flippin'": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Heelflip Handflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Heel-to-Hand": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Nosegrind to Switch 5-0": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Switch it Up": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - On the Grind": [],
+    "Challenge: Riley Hawk - Grinding Out": [],
+    "@Riley_BullringGrind [30301524]": [],
+    "@Riley_BurnsideGrind [30301525]": [],
+    "@Riley_ChopperDropGrind [30301526]": [],
+    "@Riley_DownhillGrind [30301527]": [],
+    "@Riley_DowntownGrind [30301528]": [],
+    "@Riley_HangarGrind [30301529]": [],
+    "@Riley_MallGrind [30301530]": [],
+    "@Riley_MarseilleGrind [30301531]": [],
+    "@Riley_NYCGrind [30301532]": [],
+    "@Riley_PhiladelphiaGrind [30301533]": [],
+    "@Riley_RoswellGrind [30301534]": [],
+    "@Riley_School2Grind [30301535]": [],
+    "@Riley_SchoolGrind [30301536]": [],
+    "@Riley_SkateGrind [30301537]": [],
+    "@Riley_SkateHeavenGrind [30301538]": [],
+    "@Riley_SkateStreetGrind [30301539]": [],
+    "@Riley_StreetsGrind [30301540]": [],
+    "@Riley_VeniceGrind [30301541]": [],
+    "@Riley_WarehouseGrind [30301542]": [],
+    "Challenge: Riley Hawk - To the Streets": [],
+    "Challenge: Riley Hawk - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Riley Hawk - Out of this World": [],
+    "Challenge: Riley Hawk - Headin' to the Pool": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Riley Hawk - Street Specialist": null,
+    "@Ripper_Stats [30301548]": [],
+    "@Mullen_Combo_Downhill [30301549]": [],
+    "@Mullen_Combo_Downtown [30301550]": [],
+    "@Mullen_Combo_Hangar [30301551]": [],
+    "@Mullen_Combo_Mall [30301552]": [],
+    "@Mullen_Combo_NYC [30301553]": [],
+    "@Mullen_Combo_Philadelphia [30301554]": [],
+    "@Mullen_Combo_School [30301555]": [],
+    "@Mullen_Combo_School2 [30301556]": [],
+    "@Mullen_Combo_Streets [30301557]": [],
+    "@Mullen_Combo_Venice [30301558]": [],
+    "@Mullen_Combo_Warehouse [30301559]": [],
+    "Challenge: Rodney Mullen - 5 for 1": [],
+    "Challenge: Rodney Mullen - Combination Lock": [],
+    "Challenge: Rodney Mullen - Sweet Sickness": [],
+    "Challenge: Rodney Mullen - The Sickness": [],
+    "Challenge: Rodney Mullen - Stat Points!": [],
+    "@Mullen_ScoreSICK_Downhill [30301565]": [],
+    "@Mullen_ScoreSICK_Downtown [30301566]": [],
+    "@Mullen_ScoreSICK_Hangar [30301567]": [],
+    "@Mullen_ScoreSICK_Mall [30301568]": [],
+    "@Mullen_ScoreSICK_NYC [30301569]": [],
+    "@Mullen_ScoreSICK_Philadelphia [30301570]": [],
+    "@Mullen_ScoreSICK_School [30301571]": [],
+    "@Mullen_ScoreSICK_School2 [30301572]": [],
+    "@Mullen_ScoreSICK_Streets [30301573]": [],
+    "@Mullen_ScoreSICK_Venice [30301574]": [],
+    "@Mullen_ScoreSICK_Warehouse [30301575]": [],
+    "@Mullen_ComboPlay [30301576]": [],
+    "Challenge: Rodney Mullen - 5-0 Overturn": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Turned Over": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Specialty Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Rodney Mullen - Heelflip Darkslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - The Darkslide Rises": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Nollie Flip Underflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Nollie Under There": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Rusty Slide Manual": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Rusty One": {
+      "all": ["Manual Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - On the Grind": [],
+    "Challenge: Rodney Mullen - Grinding Out": [],
+    "@Mullen_BullringGrind [30301588]": [],
+    "@Mullen_BurnsideGrind [30301589]": [],
+    "@Mullen_ChopperDropGrind [30301590]": [],
+    "@Mullen_DownhillGrind [30301591]": [],
+    "@Mullen_DowntownGrind [30301592]": [],
+    "@Mullen_HangarGrind [30301593]": [],
+    "@Mullen_MallGrind [30301594]": [],
+    "@Mullen_MarseilleGrind [30301595]": [],
+    "@Mullen_NYCGrind [30301596]": [],
+    "@Mullen_PhiladelphiaGrind [30301597]": [],
+    "@Mullen_RoswellGrind [30301598]": [],
+    "@Mullen_School2Grind [30301599]": [],
+    "@Mullen_SchoolGrind [30301600]": [],
+    "@Mullen_SkateGrind [30301601]": [],
+    "@Mullen_SkateHeavenGrind [30301602]": [],
+    "@Mullen_SkateStreetGrind [30301603]": [],
+    "@Mullen_StreetsGrind [30301604]": [],
+    "@Mullen_VeniceGrind [30301605]": [],
+    "@Mullen_WarehouseGrind [30301606]": [],
+    "Challenge: Rodney Mullen - To the Streets": [],
+    "Challenge: Rodney Mullen - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Rodney Mullen - Top of the Billboards": [],
+    "Challenge: Rodney Mullen - Top Secret Combo": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Rodney Mullen - Street Specialist": null,
+    "Challenge: Rune Glifberg - Go for the Gold": [],
+    "@Rune_MedalGold_Bullring [30301613]": [],
+    "@Rune_MedalGold_Burnside [30301614]": [],
+    "@Rune_MedalGold_Marseille [30301615]": [],
+    "@Rune_MedalGold_Roswell [30301616]": [],
+    "@Rune_MedalGold_Skate [30301617]": [],
+    "@Rune_MedalGold_Street [30301618]": [],
+    "Challenge: Rune Glifberg - All New Competition": [],
+    "@Rune_MedalTHPS2_Bullring [30301620]": [],
+    "@Rune_MedalTHPS2_Marseille [30301621]": [],
+    "@Rune_MedalTHPS2_Street [30301622]": [],
+    "Challenge: Rune Glifberg - Sweet Sickness": [],
+    "Challenge: Rune Glifberg - The Sickness": [],
+    "Challenge: Rune Glifberg - Stat Points!": [],
+    "@Rune_ScoreSICK_Downhill [30301626]": [],
+    "@Rune_ScoreSICK_Downtown [30301627]": [],
+    "@Rune_ScoreSICK_Hangar [30301628]": [],
+    "@Rune_ScoreSICK_Mall [30301629]": [],
+    "@Rune_ScoreSICK_NYC [30301630]": [],
+    "@Rune_ScoreSICK_Philadelphia [30301631]": [],
+    "@Rune_ScoreSICK_School [30301632]": [],
+    "@Rune_ScoreSICK_School2 [30301633]": [],
+    "@Rune_ScoreSICK_Streets [30301634]": [],
+    "@Rune_ScoreSICK_Venice [30301635]": [],
+    "@Rune_ScoreSICK_Warehouse [30301636]": [],
+    "@Rune_ComboPlay [30301637]": [],
+    "Challenge: Rune Glifberg - Specialty Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Rune Glifberg - Crail Grind": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - From Crail to Grave": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - Hang Ten Nosegrind": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - All Ten of Them": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - Heelflip Handflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - Heel-to-Hand": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - Kickflip One Foot Tail": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - One Foot Tailing": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Rune Glifberg - Vertical Integration": [],
+    "Challenge: Rune Glifberg - Verticality": [],
+    "Challenge: Rune Glifberg - Big Vert Energy": {
+      "all": ["Reverts"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Rune Glifberg - Painting the Halfpipe": {
+      "all": ["Reverts", "Grab Tricks"]
+    },
+    "Challenge: Rune Glifberg - Mini Gap, Big Combo": [],
+    "Challenge: Rune Glifberg - Sticking to Vert": {
+      "all": ["Reverts", "Special Tricks"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Rune Glifberg - Vert Specialist": "Reverts",
+    "@Rune_BullringVert [30301654]": [],
+    "@Rune_BurnsideVert [30301655]": [],
+    "@Rune_ChopperDropVert [30301656]": [],
+    "@Rune_DownhillVert [30301657]": [],
+    "@Rune_DowntownVert [30301658]": [],
+    "@Rune_HangarVert [30301659]": [],
+    "@Rune_MallVert [30301660]": [],
+    "@Rune_MarseilleVert [30301661]": [],
+    "@Rune_NYCVert [30301662]": [],
+    "@Rune_PhiladelphiaVert [30301663]": [],
+    "@Rune_RoswellVert [30301664]": [],
+    "@Rune_School2Vert [30301665]": [],
+    "@Rune_SchoolVert [30301666]": [],
+    "@Rune_SkateHeavenVert [30301667]": [],
+    "@Rune_SkateStreetVert [30301668]": [],
+    "@Rune_SkateVert [30301669]": [],
+    "@Rune_StreetsVert [30301670]": [],
+    "@Rune_VeniceVert [30301671]": [],
+    "@Rune_WarehouseVert [30301672]": [],
+    "@Shane_Combo_Downhill [30301673]": [],
+    "@Shane_Combo_Downtown [30301674]": [],
+    "@Shane_Combo_Hangar [30301675]": [],
+    "@Shane_Combo_Mall [30301676]": [],
+    "@Shane_Combo_NYC [30301677]": [],
+    "@Shane_Combo_Philadelphia [30301678]": [],
+    "@Shane_Combo_School [30301679]": [],
+    "@Shane_Combo_School2 [30301680]": [],
+    "@Shane_Combo_Streets [30301681]": [],
+    "@Shane_Combo_Venice [30301682]": [],
+    "@Shane_Combo_Warehouse [30301683]": [],
+    "Challenge: Shane O'Neill - 5 for 1": [],
+    "Challenge: Shane O'Neill - Combination Lock": [],
+    "@Shane_ScoreSICK_Downhill [30301686]": [],
+    "@Shane_ScoreSICK_Downtown [30301687]": [],
+    "@Shane_ScoreSICK_Hangar [30301688]": [],
+    "@Shane_ScoreSICK_Mall [30301689]": [],
+    "@Shane_ScoreSICK_NYC [30301690]": [],
+    "@Shane_ScoreSICK_Philadelphia [30301691]": [],
+    "@Shane_ScoreSICK_School [30301692]": [],
+    "@Shane_ScoreSICK_School2 [30301693]": [],
+    "@Shane_ScoreSICK_Streets [30301694]": [],
+    "@Shane_ScoreSICK_Venice [30301695]": [],
+    "@Shane_ScoreSICK_Warehouse [30301696]": [],
+    "Challenge: Shane O'Neill - Sweet Sickness": [],
+    "Challenge: Shane O'Neill - The Sickness": [],
+    "Challenge: Shane O'Neill - Stat Points!": [],
+    "@Shane_ComboPlay [30301700]": [],
+    "Challenge: Shane O'Neill - 360 Double Flip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Double Double": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Especially Tricky": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Shane O'Neill - The Big Hitter": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Hittin' it Big": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Indy Backflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Heels-over-Head": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Nollie Flip Underflip": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Nollie Under There": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - On the Grind": [],
+    "Challenge: Shane O'Neill - Grinding Out": [],
+    "@Shane_BullringGrind [30301712]": [],
+    "@Shane_BurnsideGrind [30301713]": [],
+    "@Shane_ChopperDropGrind [30301714]": [],
+    "@Shane_DownhillGrind [30301715]": [],
+    "@Shane_DowntownGrind [30301716]": [],
+    "@Shane_HangarGrind [30301717]": [],
+    "@Shane_MallGrind [30301718]": [],
+    "@Shane_MarseilleGrind [30301719]": [],
+    "@Shane_NYCGrind [30301720]": [],
+    "@Shane_PhiladelphiaGrind [30301721]": [],
+    "@Shane_RoswellGrind [30301722]": [],
+    "@Shane_School2Grind [30301723]": [],
+    "@Shane_SchoolGrind [30301724]": [],
+    "@Shane_SkateGrind [30301725]": [],
+    "@Shane_SkateHeavenGrind [30301726]": [],
+    "@Shane_SkateStreetGrind [30301727]": [],
+    "@Shane_StreetsGrind [30301728]": [],
+    "@Shane_VeniceGrind [30301729]": [],
+    "@Shane_WarehouseGrind [30301730]": [],
+    "Challenge: Shane O'Neill - To the Streets": [],
+    "Challenge: Shane O'Neill - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Shane O'Neill - Hanging on a Ledge": [],
+    "Challenge: Shane O'Neill - Watch Your Language": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Shane O'Neill - Street Specialist": null,
+    "Challenge: Steve Caballero - 5 for 1": [],
+    "Challenge: Steve Caballero - Combination Lock": [],
+    "@Caballero_Combo_Downhill [30301738]": [],
+    "@Caballero_Combo_Downtown [30301739]": [],
+    "@Caballero_Combo_Hangar [30301740]": [],
+    "@Caballero_Combo_Mall [30301741]": [],
+    "@Caballero_Combo_NYC [30301742]": [],
+    "@Caballero_Combo_Philadelphia [30301743]": [],
+    "@Caballero_Combo_School [30301744]": [],
+    "@Caballero_Combo_School2 [30301745]": [],
+    "@Caballero_Combo_Streets [30301746]": [],
+    "@Caballero_Combo_Venice [30301747]": [],
+    "@Caballero_Combo_Warehouse [30301748]": [],
+    "@Caballero_ComboPlay [30301749]": [],
+    "Challenge: Steve Caballero - Sweet Sickness": [],
+    "Challenge: Steve Caballero - The Sickness": [],
+    "Challenge: Steve Caballero - Stat Points!": [],
+    "@Caballero_ScoreSICK_Downhill [30301753]": [],
+    "@Caballero_ScoreSICK_Downtown [30301754]": [],
+    "@Caballero_ScoreSICK_Hangar [30301755]": [],
+    "@Caballero_ScoreSICK_Mall [30301756]": [],
+    "@Caballero_ScoreSICK_NYC [30301757]": [],
+    "@Caballero_ScoreSICK_Philadelphia [30301758]": [],
+    "@Caballero_ScoreSICK_School [30301759]": [],
+    "@Caballero_ScoreSICK_School2 [30301760]": [],
+    "@Caballero_ScoreSICK_Streets [30301761]": [],
+    "@Caballero_ScoreSICK_Venice [30301762]": [],
+    "@Caballero_ScoreSICK_Warehouse [30301763]": [],
+    "Challenge: Steve Caballero - Specialty Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        {
+          "any": [
+            { "all": ["Grab Tricks", "Special Tricks"] },
+            { "all": ["Flip Tricks", "Special Tricks"] }
+          ]
+        },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Steve Caballero - FS540": {
+      "any": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Steve Caballero - Full Stop 540": {
+      "any": [
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Steve Caballero - Hang Ten Nosegrind": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Steve Caballero - All Ten of Them": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Steve Caballero - Kickflip Superman": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Steve Caballero - Superflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Steve Caballero - Nosegrab 5-0": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Steve Caballero - Grab 'n' Slide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Steve Caballero - Vertical Integration": [],
+    "Challenge: Steve Caballero - Verticality": [],
+    "Challenge: Steve Caballero - Big Vert Energy": {
+      "all": ["Reverts"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Steve Caballero - Painting the Halfpipe": {
+      "all": ["Reverts", "Grab Tricks"]
+    },
+    "Challenge: Steve Caballero - Plat-man-du": [],
+    "Challenge: Steve Caballero - Step it Up": [],
+    "Challenge: Steve Caballero - Vert Specialist": "Reverts",
+    "@Caballero_BullringVert [30301780]": [],
+    "@Caballero_BurnsideVert [30301781]": [],
+    "@Caballero_ChopperDropVert [30301782]": [],
+    "@Caballero_DownhillVert [30301783]": [],
+    "@Caballero_DowntownVert [30301784]": [],
+    "@Caballero_HangarVert [30301785]": [],
+    "@Caballero_MallVert [30301786]": [],
+    "@Caballero_MarseilleVert [30301787]": [],
+    "@Caballero_NYCVert [30301788]": [],
+    "@Caballero_PhiladelphiaVert [30301789]": [],
+    "@Caballero_RoswellVert [30301790]": [],
+    "@Caballero_School2Vert [30301791]": [],
+    "@Caballero_SchoolVert [30301792]": [],
+    "@Caballero_SkateHeavenVert [30301793]": [],
+    "@Caballero_SkateStreetVert [30301794]": [],
+    "@Caballero_SkateVert [30301795]": [],
+    "@Caballero_StreetsVert [30301796]": [],
+    "@Caballero_VeniceVert [30301797]": [],
+    "@Caballero_WarehouseVert [30301798]": [],
+    "Challenge: Tony Hawk - Go for the Gold": [],
+    "@Tony_MedalGold_Bullring [30301800]": [],
+    "@Tony_MedalGold_Burnside [30301801]": [],
+    "@Tony_MedalGold_Marseille [30301802]": [],
+    "@Tony_MedalGold_Roswell [30301803]": [],
+    "@Tony_MedalGold_Skate [30301804]": [],
+    "@Tony_MedalGold_Street [30301805]": [],
+    "Challenge: Tony Hawk - Original Competition": [],
+    "@Tony_MedalTHPS1_Burnside [30301807]": [],
+    "@Tony_MedalTHPS1_Roswell [30301808]": [],
+    "@Tony_MedalTHPS1_Skate [30301809]": [],
+    "@Tony_ScoreSICK_Downhill [30301810]": [],
+    "@Tony_ScoreSICK_Downtown [30301811]": [],
+    "@Tony_ScoreSICK_Hangar [30301812]": [],
+    "@Tony_ScoreSICK_Mall [30301813]": [],
+    "@Tony_ScoreSICK_NYC [30301814]": [],
+    "@Tony_ScoreSICK_Philadelphia [30301815]": [],
+    "@Tony_ScoreSICK_School [30301816]": [],
+    "@Tony_ScoreSICK_School2 [30301817]": [],
+    "@Tony_ScoreSICK_Streets [30301818]": [],
+    "@Tony_ScoreSICK_Venice [30301819]": [],
+    "@Tony_ScoreSICK_Warehouse [30301820]": [],
+    "Challenge: Tony Hawk - Sweet Sickness": [],
+    "Challenge: Tony Hawk - The Sickness": [],
+    "Challenge: Tony Hawk - Stat Points!": [],
+    "Challenge: Tony Hawk - 360 Varial McTwist": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - Twisted": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - 5-0 Overturn": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - Turned Over": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - The 900": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - Nine Ninety Nine": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - Specialty Skater": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Tony Hawk - Nosegrind to Switch 5-0": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - Switch it Up": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tony Hawk - Vertical Integration": [],
+    "Challenge: Tony Hawk - Verticality": [],
+    "Challenge: Tony Hawk - Big Vert Energy": {
+      "all": ["Reverts"],
+      "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+    },
+    "Challenge: Tony Hawk - Painting the Halfpipe": {
+      "all": ["Reverts", "Grab Tricks"]
+    },
+    "Challenge: Tony Hawk - Roswell Encounter": [],
+    "Challenge: Tony Hawk - Altitude Sickness": {
+      "all": ["Reverts", "Special Tricks"],
+      "any": ["Flip Tricks", "Grab Tricks"]
+    },
+    "Challenge: Tony Hawk - Vert Specialist": "Reverts",
+    "@Tony_BullringVert [30301840]": [],
+    "@Tony_BurnsideVert [30301841]": [],
+    "@Tony_ChopperDropVert [30301842]": [],
+    "@Tony_DownhillVert [30301843]": [],
+    "@Tony_DowntownVert [30301844]": [],
+    "@Tony_HangarVert [30301845]": [],
+    "@Tony_MallVert [30301846]": [],
+    "@Tony_MarseilleVert [30301847]": [],
+    "@Tony_NYCVert [30301848]": [],
+    "@Tony_PhiladelphiaVert [30301849]": [],
+    "@Tony_RoswellVert [30301850]": [],
+    "@Tony_School2Vert [30301851]": [],
+    "@Tony_SchoolVert [30301852]": [],
+    "@Tony_SkateHeavenVert [30301853]": [],
+    "@Tony_SkateStreetVert [30301854]": [],
+    "@Tony_SkateVert [30301855]": [],
+    "@Tony_StreetsVert [30301856]": [],
+    "@Tony_VeniceVert [30301857]": [],
+    "@Tony_WarehouseVert [30301858]": [],
+    "@Tony_ComboPlay [30301859]": [],
+    "@Tyshawn_Combo_Downhill [30301860]": [],
+    "@Tyshawn_Combo_Downtown [30301861]": [],
+    "@Tyshawn_Combo_Hangar [30301862]": [],
+    "@Tyshawn_Combo_Mall [30301863]": [],
+    "@Tyshawn_Combo_NYC [30301864]": [],
+    "@Tyshawn_Combo_Philadelphia [30301865]": [],
+    "@Tyshawn_Combo_School [30301866]": [],
+    "@Tyshawn_Combo_School2 [30301867]": [],
+    "@Tyshawn_Combo_Streets [30301868]": [],
+    "@Tyshawn_Combo_Venice [30301869]": [],
+    "@Tyshawn_Combo_Warehouse [30301870]": [],
+    "Challenge: Tyshawn Jones - 5 for 1": [],
+    "Challenge: Tyshawn Jones - Combination Lock": [],
+    "@Tyshawn_ScoreSICK_Downhill [30301873]": [],
+    "@Tyshawn_ScoreSICK_Downtown [30301874]": [],
+    "@Tyshawn_ScoreSICK_Hangar [30301875]": [],
+    "@Tyshawn_ScoreSICK_Mall [30301876]": [],
+    "@Tyshawn_ScoreSICK_NYC [30301877]": [],
+    "@Tyshawn_ScoreSICK_Philadelphia [30301878]": [],
+    "@Tyshawn_ScoreSICK_School [30301879]": [],
+    "@Tyshawn_ScoreSICK_School2 [30301880]": [],
+    "@Tyshawn_ScoreSICK_Streets [30301881]": [],
+    "@Tyshawn_ScoreSICK_Venice [30301882]": [],
+    "@Tyshawn_ScoreSICK_Warehouse [30301883]": [],
+    "Challenge: Tyshawn Jones - Sweet Sickness": [],
+    "Challenge: Tyshawn Jones - The Sickness": [],
+    "Challenge: Tyshawn Jones - Stat Points!": [],
+    "Challenge: Tyshawn Jones - Special Flavors": {
+      "all": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: Tyshawn Jones - Hurricane": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Watch out Miami": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Kickflip So Good": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Flip it Good": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Kickflip Superman": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Superflip": {
+      "all": ["Grab Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Frigid Bluntslide": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Put it Bluntly": {
+      "all": ["Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - On the Grind": [],
+    "Challenge: Tyshawn Jones - Grinding Out": [],
+    "@Tyshawn_BullringGrind [30301898]": [],
+    "@Tyshawn_BurnsideGrind [30301899]": [],
+    "@Tyshawn_ChopperDropGrind [30301900]": [],
+    "@Tyshawn_DownhillGrind [30301901]": [],
+    "@Tyshawn_DowntownGrind [30301902]": [],
+    "@Tyshawn_HangarGrind [30301903]": [],
+    "@Tyshawn_MallGrind [30301904]": [],
+    "@Tyshawn_MarseilleGrind [30301905]": [],
+    "@Tyshawn_NYCGrind [30301906]": [],
+    "@Tyshawn_PhiladelphiaGrind [30301907]": [],
+    "@Tyshawn_RoswellGrind [30301908]": [],
+    "@Tyshawn_School2Grind [30301909]": [],
+    "@Tyshawn_SchoolGrind [30301910]": [],
+    "@Tyshawn_SkateGrind [30301911]": [],
+    "@Tyshawn_SkateHeavenGrind [30301912]": [],
+    "@Tyshawn_SkateStreetGrind [30301913]": [],
+    "@Tyshawn_StreetsGrind [30301914]": [],
+    "@Tyshawn_VeniceGrind [30301915]": [],
+    "@Tyshawn_WarehouseGrind [30301916]": [],
+    "Challenge: Tyshawn Jones - To the Streets": [],
+    "Challenge: Tyshawn Jones - Flippy Grindy": {
+      "all": ["Grind Tricks", "Flip Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Over the Hump": [],
+    "Challenge: Tyshawn Jones - High-Wire Act": {
+      "all": ["Flip Tricks", "Special Tricks"]
+    },
+    "Challenge: Tyshawn Jones - Street Specialist": null,
+    "@Tyshawn_ComboPlay [30301922]": [],
+    "Challenge: z_cas - SIIIIIICK": [],
+    "Challenge: z_cas - Sicknasty": [],
+    "Challenge: z_cas - Seasick": [],
+    "Challenge: z_cas - 4, but Never Fourth": [],
+    "Challenge: z_cas - Goldenrod": [],
+    "Challenge: z_cas - Go for the Gold": [],
+    "@CAS_MedalGold_Bullring [30301929]": [],
+    "@CAS_MedalGold_Burnside [30301930]": [],
+    "@CAS_MedalGold_Marseille [30301931]": [],
+    "@CAS_MedalGold_Roswell [30301932]": [],
+    "@CAS_MedalGold_Skate [30301933]": [],
+    "@CAS_MedalGold_Street [30301934]": [],
+    "@CAS_ComboSICK_Downhill [30301935]": [],
+    "@CAS_ComboSICK_Downtown [30301936]": [],
+    "@CAS_ComboSICK_Hangar [30301937]": [],
+    "@CAS_ComboSICK_Mall [30301938]": [],
+    "@CAS_ComboSICK_NYC [30301939]": [],
+    "@CAS_ComboSICK_Philadelphia [30301940]": [],
+    "@CAS_ComboSICK_School [30301941]": [],
+    "@CAS_ComboSICK_School2 [30301942]": [],
+    "@CAS_ComboSICK_Streets [30301943]": [],
+    "@CAS_ComboSICK_Venice [30301944]": [],
+    "@CAS_ComboSICK_Warehouse [30301945]": [],
+    "Challenge: z_cas - Poolside Burn": "Grab Tricks",
+    "Challenge: z_cas - Downtown Dirty": "Lip Tricks",
+    "Challenge: z_cas - High Flier": [],
+    "Challenge: z_cas - Mallway Space": "Grab Tricks",
+    "Challenge: z_cas - How Stimulating": "Reverts",
+    "Challenge: z_cas - Grey Was Here": {
+      "all": ["Lip Tricks", "Manual Tricks"]
+    },
+    "Challenge: z_cas - Up on the Roof": "Grind Tricks",
+    "Challenge: z_cas - Beach Party": "Grind Tricks",
+    "Challenge: z_cas - 3 Moves Down": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: z_cas - 5 and Away": "Reverts",
+    "Challenge: z_cas - Salt Flats": {
+      "any": [
+        "Grind Tricks",
+        "Manual Tricks",
+        {
+          "all": ["Reverts"],
+          "any": ["Flip Tricks", "Grab Tricks", "Lip Tricks"]
+        }
+      ]
+    },
+    "Challenge: z_cas - Be Special": {
+      "any": [
+        { "all": ["Grind Tricks", "Special Tricks"] },
+        { "all": ["Grab Tricks", "Special Tricks"] },
+        { "all": ["Flip Tricks", "Special Tricks"] },
+        { "all": ["Manual Tricks", "Special Tricks"] },
+        { "all": ["Lip Tricks", "Special Tricks"] }
+      ]
+    },
+    "Challenge: z_cas - Re-Revert": { "all": ["Reverts", "Grab Tricks"] },
+    "Challenge: z_cas - Halfpipe Dream": {
+      "all": ["Lip Tricks", "Grab Tricks"]
+    },
+    "Challenge: z_cas - Grindy Grabby": {
+      "all": ["Grab Tricks", "Grind Tricks", "Special Tricks"]
+    },
+    "Challenge: z_cas - 8 Channel TV": [],
+    "Challenge: z_cas - Lips 'n Stuff": { "all": ["Lip Tricks", "Reverts"] },
+    "Challenge: z_cas - Gaps, Gaps, Gaps": [],
+    "@CAS_BullringAllAround [30301964]": [],
+    "@CAS_BurnsideAllAround [30301965]": [],
+    "@CAS_ChopperDropAllAround [30301966]": [],
+    "@CAS_DownhillAllAround [30301967]": [],
+    "@CAS_DowntownAllARound [30301968]": [],
+    "@CAS_HangarAllAround [30301969]": [],
+    "@CAS_MallAllAround [30301970]": [],
+    "@CAS_MarseilleAllAround [30301971]": [],
+    "@CAS_NYCAllAround [30301972]": [],
+    "@CAS_PhiladelphiaAllAround [30301973]": [],
+    "@CAS_RoswellAllAround [30301974]": [],
+    "@CAS_School2AllAround [30301975]": [],
+    "@CAS_SchoolAllAround [30301976]": [],
+    "@CAS_SkateAllAround [30301977]": [],
+    "@CAS_SkateHeavenAllAround [30301978]": [],
+    "@CAS_SkateStreetAllAround [30301979]": [],
+    "@CAS_StreetsAllAround [30301980]": [],
+    "@CAS_VeniceAllAround [30301981]": [],
+    "@CAS_WarehouseAllAround [30301982]": []
+  }
+}

@@ -1,0 +1,9 @@
+/references/
+/build/
+/dist/
+__pycache__/
+*.pyc
+/thps12-ap.ini
+/APCpp_datapkg.cache
+*.cmd
+/local/
