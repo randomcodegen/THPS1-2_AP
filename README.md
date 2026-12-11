@@ -7,7 +7,7 @@ The Windows client runs inside the game through UE4SS and uses APCpp to connect 
 
 ## Install the APWorld
 
-1. Install [Archipelago 0.6.7 or later](https://github.com/ArchipelagoMW/Archipelago/releases) and download `thps12.apworld` and `thps12-ue4ss.zip` from the latest THPS1+2 release page
+1. Install [Archipelago 0.6.7 or later](https://github.com/ArchipelagoMW/Archipelago/releases) and download `thps12.apworld` and `thps12-ue4ss.zip` from the latest [THPS1+2 release page](https://github.com/randomcodegen/THPS1-2_AP/releases/latest)
 2. Open `ArchipelagoLauncher.exe`, click **Install APWorld**, and select `thps12.apworld`  
 You can also copy the `.apworld` file directly into `C:\ProgramData\Archipelago\custom_worlds`
 
