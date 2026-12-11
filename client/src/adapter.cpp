@@ -27,6 +27,7 @@
 
 namespace {
 using thps12::Address;
+using thps12::sessions::Store;
 using Event = void (*)(void *, void *, void *);
 using StartTrick = void (*)(void *, std::uint8_t, bool, std::uint8_t, std::uint8_t);
 using SavePath = void *(*)(void *, void *, const wchar_t *);
@@ -43,10 +44,12 @@ thps12::commerce::Count original_award_count = nullptr;
 thps12::commerce::Limit original_reward_limit = nullptr;
 thps12::commerce::Limit original_reward_requirements = nullptr;
 thps12::commerce::Update original_challenge_update = nullptr;
+thps12::commerce::EpicUpdate original_epic_challenge_update = nullptr;
 thps12::commerce::Availability original_reward_availability = nullptr;
 thps12::commerce::Purchase original_reward_purchase = nullptr;
 thps12::skaters::Query original_skater_available = nullptr;
 thps12::skaters::Select original_skater_select = nullptr;
+thps12::skaters::TagList original_special_tags = nullptr;
 thps12::skaters::SetStyle original_custom_skater_style = nullptr;
 thps12::skaters::DefaultStat original_default_skater_stat = nullptr;
 thps12::missions::InternalComplete original_internal_complete = nullptr;
@@ -74,6 +77,8 @@ ConfigArray original_config_array = nullptr;
 thps12::missions::Query original_is_complete = nullptr;
 thps12::missions::LatestQuery original_latest_complete = nullptr;
 Address base = 0;
+Address world_slot = 0;
+Store store = Store::Steam;
 Json::Value profile;
 std::unique_ptr<thps12::unreal::Names> names;
 std::mutex trace_mutex;
@@ -85,6 +90,8 @@ std::filesystem::path ap_save_directory;
 bool isolated_launch = false, storage_configured = false;
 std::string launch_suffix;
 std::wstring game_command_line;
+std::wstring save_argument;
+bool (*original_command_line_set)(const wchar_t *) = nullptr;
 std::atomic<DWORD> game_thread{0};
 std::atomic<bool> started{false};
 thread_local bool pumping = false;
@@ -169,11 +176,20 @@ Address rva(const char *function) {
   return std::stoull(profile["functions"][function]["rva"].asString(), nullptr, 16);
 }
 
+Address game_global(const char *name) {
+  return base + std::stoull(profile["globals"][name].asString(), nullptr, 16);
+}
+
 void note(const char *event, const std::string &message) {
   Json::Value entry;
   entry["event"] = event;
   entry["message"] = message;
   queue(entry);
+}
+
+bool running_under_wine() {
+  static const bool wine = GetProcAddress(GetModuleHandleW(L"ntdll.dll"), "wine_get_version") != nullptr;
+  return wine;
 }
 
 bool launch_restart_helper() {
@@ -300,7 +316,7 @@ void tick() noexcept {
         note("session_restart_required", session_notice);
       }
     }
-    const auto world = thps12::unreal::read<Address>(base + 0x3dca248);
+    const auto world = thps12::unreal::read<Address>(world_slot);
     thps12::skaters::tick(isolated_launch && storage_configured, world, session_current);
     const auto world_path = names->path(world);
     thps12::parks::tick(isolated_launch && storage_configured, world_path,
@@ -316,8 +332,12 @@ void tick() noexcept {
     static bool restart_attempted = false;
     if (!restart_attempted && !session_notice.empty() && thps12::console::startup_held()) {
       restart_attempted = true;
-      const bool helper_started = launch_restart_helper();
-      note(helper_started ? "session_restart_started" : "session_restart_failed", session_notice);
+      if (store == Store::Epic || running_under_wine()) {
+        note("session_restart_manual", session_notice);
+      } else {
+        const bool helper_started = launch_restart_helper();
+        note(helper_started ? "session_restart_started" : "session_restart_failed", session_notice);
+      }
     }
     static auto last_heartbeat = now - std::chrono::seconds(5);
     if (now - last_heartbeat >= std::chrono::seconds(5)) {
@@ -363,7 +383,7 @@ void event_hook(void *object, void *function, void *params) {
   if (isolated_launch && game_thread.load() == GetCurrentThreadId() &&
       thps12_ap_starter_piece("Head") &&
       names->object_name(reinterpret_cast<Address>(function)) == "CloseBootFlow")
-    thps12::skaters::guard_starter_preview(true, thps12::unreal::read<Address>(base + 0x3dca248),
+    thps12::skaters::guard_starter_preview(true, thps12::unreal::read<Address>(world_slot),
                                            reinterpret_cast<Address>(object));
   observe("process_event", reinterpret_cast<Address>(object), reinterpret_cast<Address>(function),
           reinterpret_cast<Address>(params));
@@ -447,6 +467,13 @@ bool challenge_update_hook(void *system, void *challenge, void *context) {
              : original_challenge_update(system, challenge, context);
 }
 
+bool epic_challenge_update_hook(void *system, void *challenge, void *context, void *extra) {
+  return game_thread.load() == GetCurrentThreadId()
+             ? thps12::commerce::update_epic(system, challenge, context, extra,
+                                             original_epic_challenge_update)
+             : original_epic_challenge_update(system, challenge, context, extra);
+}
+
 void restart_timer_hook(void *mode) {
   if (game_thread.load() == GetCurrentThreadId())
     thps12::filler::restart_timer(mode, original_restart_timer);
@@ -456,7 +483,7 @@ void restart_timer_hook(void *mode) {
 
 void post_render_hook(void *viewport, void *canvas) {
   if (isolated_launch && game_thread.load() == GetCurrentThreadId())
-    thps12::skaters::guard_starter_preview(true, thps12::unreal::read<Address>(base + 0x3dca248));
+    thps12::skaters::guard_starter_preview(true, thps12::unreal::read<Address>(world_slot));
   original_post_render(viewport, canvas);
   tick();
   if (game_thread.load() == GetCurrentThreadId()) {
@@ -477,6 +504,12 @@ bool skater_available_hook(void *info, void *context) {
   return game_thread.load() == GetCurrentThreadId()
              ? thps12::skaters::available(info, context, original_skater_available)
              : original_skater_available(info, context);
+}
+
+void *special_tags_hook(void *system, void *out) {
+  return game_thread.load() == GetCurrentThreadId()
+             ? thps12::skaters::special_tags(system, out, original_special_tags)
+             : original_special_tags(system, out);
 }
 
 void skater_select_hook(void *system, int player, const std::uint64_t *tag) {
@@ -750,7 +783,7 @@ void gap_record_hook(void *system, void *gap, void *player_state) {
     event["player_state"] = names->path(reinterpret_cast<Address>(player_state));
     event["silent"] =
         thps12::unreal::read<std::uint8_t>(reinterpret_cast<Address>(gap) + 0x4c) != 0;
-    event["world"] = names->path(thps12::unreal::read<Address>(base + 0x3dca248));
+    event["world"] = names->path(thps12::unreal::read<Address>(world_slot));
     queue(event);
     thps12::missions::gap_recorded(system, gap, player_state);
   } catch (...) {
@@ -774,7 +807,7 @@ void *save_path_hook(void *system, void *output, const wchar_t *slot) {
         Json::Value event;
         event["event"] = "save_path";
         const std::filesystem::path save_path(wide);
-        if (!game_command_line.empty() &&
+        if (!save_argument.empty() &&
             _wcsicmp(save_path.parent_path().parent_path().lexically_normal().make_preferred().c_str(),
                      ap_save_directory.lexically_normal().make_preferred().c_str()))
           startup_failure("THPS1+2 chose a different save folder. The AP game could not start.");
@@ -828,21 +861,46 @@ std::string hash_file(const std::filesystem::path &path) {
   return hex_digest(digest);
 }
 
+void load_profile(const std::filesystem::path &exe) {
+  if (_wcsicmp(exe.filename().c_str(), L"THPS12.exe"))
+    throw std::runtime_error("Unsupported host. Expected THPS12.exe");
+  const auto digest = hash_file(exe);
+  profile = thps12::parse_json(steam_profile_json);
+  if (digest == profile["exe_sha256"].asString())
+    return;
+  const auto epic = thps12::parse_json(epic_profile_json);
+  if (digest != epic["exe_sha256"].asString())
+    throw std::runtime_error("This Archipelago client requires a supported Steam or Epic THPS1+2 build.");
+  store = Store::Epic;
+  for (const char *key : {"platform", "build_id", "exe_sha256", "image_size", "startup", "globals",
+                          "functions"})
+    profile[key] = epic[key];
+  profile["career_properties"]["/Script/Base.AlcatrazPlayerProfile.SavedGame"]["offset"] =
+      epic["saved_game_offset"];
+  profile["boot_setup_property"]["offset"] = epic["boot_widget_offset"];
+  auto &boot = profile["boot_setup_functions"]
+                      ["/Game/UI/Bootflow/MenuStack_BootFlow.MenuStack_BootFlow_C.ExecuteUbergraph_MenuStack_BootFlow"];
+  boot["script_size"] = epic["boot_script_size"];
+  boot["entry"] = epic["boot_display_entry"];
+}
+
+bool matching_function(const std::string &name) {
+  const auto &function = profile["functions"][name];
+  unsigned char actual[64];
+  unsigned char digest[32];
+  const auto size = function["prefix_size"].asUInt();
+  return size && size <= sizeof actual &&
+         thps12::unreal::copy(base + rva(name.c_str()), actual, size) &&
+         BCryptHash(BCRYPT_SHA256_ALG_HANDLE, nullptr, 0, actual, size, digest, sizeof digest) >= 0 &&
+         hex_digest(digest) == function["prefix_sha256"].asString();
+}
+
 bool matching_code() {
   for (const auto &name : profile["functions"].getMemberNames()) {
-    if (name == "Config_GetArray" && original_config_array)
+    if ((name == "Config_GetArray" && original_config_array) ||
+        (name == "CommandLine_Set" && original_command_line_set))
       continue;
-    const auto &function = profile["functions"][name];
-    unsigned char actual[64];
-    unsigned char digest[32];
-    if (!function["prefix_size"].isUInt())
-      return false;
-    const auto size = function["prefix_size"].asUInt();
-    if (size == 0 || size > sizeof actual ||
-        !thps12::unreal::copy(base + std::stoull(function["rva"].asString(), nullptr, 16), actual,
-                              size) ||
-        BCryptHash(BCRYPT_SHA256_ALG_HANDLE, nullptr, 0, actual, size, digest, sizeof digest) < 0 ||
-        hex_digest(digest) != function["prefix_sha256"].asString())
+    if (!matching_function(name))
       return false;
   }
   return true;
@@ -861,13 +919,21 @@ std::filesystem::path save_parent() {
 }
 
 void select_profile(const std::filesystem::path &parent, const std::string &suffix) {
-  thps12::sessions::initialize(parent, suffix);
+  thps12::sessions::initialize(parent, suffix, store);
   isolated_launch = true;
   launch_suffix = suffix;
   ap_save_directory = parent / ("Saved_" + suffix);
 }
 
 LPWSTR WINAPI boot_command_line() { return game_command_line.data(); }
+
+bool epic_command_line_set(const wchar_t *command) {
+  const std::wstring_view input(command ? command : L"");
+  if (input.find(save_argument) != input.npos)
+    return original_command_line_set(command);
+  const auto isolated = std::wstring(input) + save_argument;
+  return original_command_line_set(isolated.c_str());
+}
 
 void bootstrap() {
   const auto *command = GetCommandLineW();
@@ -877,11 +943,12 @@ void bootstrap() {
   if (!arguments)
     throw std::runtime_error("Cannot read the THPS1+2 launch arguments");
   std::wstring_view restart_token;
+  bool explicit_suffix = false;
   constexpr std::wstring_view restart_prefix = L"-ap-restart=";
   for (int index = 1; index < count; ++index) {
     const std::wstring_view argument(arguments.get()[index]);
     if (argument.starts_with(L"-saveddirsuffix="))
-      return;
+      explicit_suffix = true;
     if (argument.starts_with(restart_prefix))
       restart_token = argument.substr(restart_prefix.size());
   }
@@ -893,25 +960,28 @@ void bootstrap() {
   const std::filesystem::path exe(path);
   directory = exe.parent_path();
   startup_status("initializing", "Waiting for an Archipelago connection");
-  const auto build = thps12::parse_json(steam_profile_json);
-  if (_wcsicmp(exe.filename().c_str(), L"THPS12.exe") ||
-      hash_file(path) != build["exe_sha256"].asString())
-    throw std::runtime_error("This Archipelago build requires the supported Steam version of THPS1+2.");
+  load_profile(exe);
+  if (explicit_suffix)
+    return;
 
-  const auto image = reinterpret_cast<Address>(GetModuleHandleW(nullptr));
-  const auto &startup = build["startup"];
-  const auto initialized = image + std::stoull(startup["command_line_initialized"].asString(), nullptr, 16);
-  const auto import = image + std::stoull(startup["get_command_line_w_iat"].asString(), nullptr, 16);
+  base = reinterpret_cast<Address>(GetModuleHandleW(nullptr));
+  const auto &startup = profile["startup"];
+  const auto initialized = base + std::stoull(startup["command_line_initialized"].asString(), nullptr, 16);
+  const auto import = store == Store::Steam
+                          ? base + std::stoull(startup["get_command_line_w_iat"].asString(), nullptr, 16)
+                          : 0;
   const auto early = [&] {
     BYTE command_line_initialized = 0;
     return thps12::unreal::copy(initialized, &command_line_initialized, 1) && !command_line_initialized &&
-           thps12::unreal::read<Address>(import) == reinterpret_cast<Address>(&GetCommandLineW);
+           (store == Store::Epic
+                ? matching_function("CommandLine_Set")
+                : thps12::unreal::read<Address>(import) == reinterpret_cast<Address>(&GetCommandLineW));
   };
   if (!early())
-    throw std::runtime_error("Archipelago loaded too late to select the save folder. Use Launch Archipelago.cmd.");
+    throw std::runtime_error("Archipelago could not select a save folder before game initialization.");
 
   const auto parent = save_parent();
-  auto suffix = thps12::sessions::preferred_suffix(parent);
+  auto suffix = thps12::sessions::preferred_suffix(parent, store);
   const auto settings = parent / ("Saved_" + suffix) / "Archipelago" / "console.ini";
   const auto deadline = GetTickCount64() + 6000;
   if (thps12::console::configure(settings, restart_token)) {
@@ -924,7 +994,7 @@ void bootstrap() {
 
   const bool connected = thps12_ap_ready() != 0;
   if (connected)
-    suffix = thps12::sessions::suffix_for(thps12_ap_identity());
+    suffix = thps12::sessions::suffix_for(thps12_ap_identity(), store);
   else
     thps12_ap_stop();
   select_profile(parent, suffix);
@@ -940,8 +1010,18 @@ void bootstrap() {
     thps12::console::open_connection_prompt();
   }
 
-  // the exe reads this import in WinMain before Unreal caches its save root
-  game_command_line = std::wstring(command) + L" -saveddirsuffix=" + thps12::unreal::wide(suffix);
+  save_argument = L" -saveddirsuffix=" + thps12::unreal::wide(suffix);
+  if (store == Store::Epic) {
+    auto *target = reinterpret_cast<void *>(base + rva("CommandLine_Set"));
+    if (MH_Initialize() != MH_OK ||
+        MH_CreateHook(target, reinterpret_cast<void *>(&epic_command_line_set),
+                      reinterpret_cast<void **>(&original_command_line_set)) != MH_OK ||
+        MH_EnableHook(target) != MH_OK)
+      throw std::runtime_error("Cannot set the isolated Epic save folder.");
+    return;
+  }
+  // WinMain reads this import before Unreal caches its save root
+  game_command_line = std::wstring(command) + save_argument;
   void *slot = reinterpret_cast<void *>(import);
   DWORD protection = 0;
   if (!VirtualProtect(slot, sizeof(void *), PAGE_READWRITE, &protection))
@@ -969,7 +1049,6 @@ void prepare() {
                 std::ios::app);
   if (!log_file)
     throw std::runtime_error("Cannot open diagnostic log");
-  profile = thps12::parse_json(steam_profile_json);
   int argument_count = 0;
   auto arguments = CommandLineToArgvW(GetCommandLineW(), &argument_count);
   if (!arguments)
@@ -984,7 +1063,7 @@ void prepare() {
     std::string value;
     for (auto character : suffix)
       value.push_back(static_cast<char>(character));
-    if (thps12::sessions::valid_suffix(value)) {
+    if (thps12::sessions::valid_suffix(value, store)) {
       select_profile(save_parent(), value);
     }
   }
@@ -993,8 +1072,6 @@ void prepare() {
   if (!count || count == std::size(path) ||
       _wcsicmp(std::filesystem::path(path).filename().c_str(), L"THPS12.exe"))
     throw std::runtime_error("Unsupported host. Expected THPS12.exe");
-  if (hash_file(path) != profile["exe_sha256"].asString())
-    throw std::runtime_error("Unsupported executable SHA256");
   base = reinterpret_cast<Address>(GetModuleHandleW(nullptr));
   const auto offset = thps12::unreal::read<std::uint32_t>(base + 0x3c);
   if (thps12::unreal::read<std::uint16_t>(base) != IMAGE_DOS_SIGNATURE || offset > 4096 ||
@@ -1003,16 +1080,17 @@ void prepare() {
       thps12::unreal::read<std::uint32_t>(base + offset + 24 + 56) !=
           profile["image_size"].asUInt())
     throw std::runtime_error("Unsupported loaded image");
-  if (!game_command_line.empty())
+  if (!save_argument.empty())
     note(thps12_ap_ready() ? "bootstrap_connected" : "bootstrap_console",
          "Selected isolated profile " + launch_suffix);
+  world_slot = game_global("GWorld");
   // the loader can potentially enter before the protection stub has unpacked the game
   unsigned attempt = 0;
   while (!matching_code() && attempt++ < 240)
     Sleep(250);
   if (!matching_code())
     throw std::runtime_error("Loaded code/name pool did not match within 60 seconds");
-  if (MH_Initialize() != MH_OK)
+  if (!original_command_line_set && MH_Initialize() != MH_OK)
     throw std::runtime_error("Cannot initialize MinHook");
   const auto movie_target = reinterpret_cast<void *>(base + rva("Config_GetArray"));
   const auto movie_create =
@@ -1037,10 +1115,11 @@ void initialize() noexcept {
     if (preparation_failed)
       return;
     prepare();
-    names = std::make_unique<thps12::unreal::Names>(base + 0x3cc9500);
+    const auto objects = game_global("GObjects");
+    names = std::make_unique<thps12::unreal::Names>(game_global("GNames"));
     if (!matching_code() || names->name(0) != "None")
       throw std::runtime_error("Loaded code/name pool changed before hook installation");
-    const auto root_component = names->find(base + 0x3ce0c00, "/Script/Engine.Actor.RootComponent");
+    const auto root_component = names->find(objects, "/Script/Engine.Actor.RootComponent");
     if (!root_component || thps12::unreal::read<std::uint32_t>(root_component + 0x44) != 0x130)
       throw std::runtime_error("Unreal reflection failed the Actor.RootComponent startup contract");
     std::array<std::uintptr_t, 8> non_object{};
@@ -1074,12 +1153,17 @@ void initialize() noexcept {
          reinterpret_cast<void **>(&original_profile_award)},
         {"Profile_GetAwardCount", reinterpret_cast<void *>(&award_count_hook),
          reinterpret_cast<void **>(&original_award_count)},
-        {"Challenge_Update", reinterpret_cast<void *>(&challenge_update_hook),
-         reinterpret_cast<void **>(&original_challenge_update)},
+        {"Challenge_Update",
+         store == Store::Epic ? reinterpret_cast<void *>(&epic_challenge_update_hook)
+                              : reinterpret_cast<void *>(&challenge_update_hook),
+         store == Store::Epic ? reinterpret_cast<void **>(&original_epic_challenge_update)
+                              : reinterpret_cast<void **>(&original_challenge_update)},
         {"ProSkaterInfo_IsAvailable", reinterpret_cast<void *>(&skater_available_hook),
          reinterpret_cast<void **>(&original_skater_available)},
         {"SkaterSystem_SetSelectedSkater", reinterpret_cast<void *>(&skater_select_hook),
          reinterpret_cast<void **>(&original_skater_select)},
+        {"SkaterSystem_GetAvailableSkaterTags", reinterpret_cast<void *>(&special_tags_hook),
+         reinterpret_cast<void **>(&original_special_tags)},
         {"CustomSkaterInfo_SetStyle", reinterpret_cast<void *>(&custom_skater_style_hook),
          reinterpret_cast<void **>(&original_custom_skater_style)},
         {"SkaterInfo_GetDefaultStatValue", reinterpret_cast<void *>(&default_skater_stat_hook),
@@ -1159,32 +1243,32 @@ void initialize() noexcept {
         throw std::runtime_error(std::string(hook.name) + ": " + MH_StatusToString(status));
       }
     }
-    thps12::console::initialize(names.get(), base + 0x3ce0c00, profile, original_event, note);
-    thps12::missions::initialize(names.get(), base + 0x3ce0c00, profile, original_event, note,
+    thps12::console::initialize(names.get(), objects, profile, original_event, note);
+    thps12::missions::initialize(names.get(), objects, profile, original_event, note,
                                  reinterpret_cast<thps12::missions::Collect>(
                                      base + rva("Collectible_OnCollectImplementation")));
     thps12::missions::configure_progress(
         original_is_complete, original_internal_complete,
         reinterpret_cast<thps12::missions::SoftCopy>(base + rva("SoftObjectPtr_Copy")),
-        base + 0x3d9ac10);
+        game_global("EmptyGameplayTag"));
     thps12::missions::configure_gap_progress(
         original_gap_record,
         reinterpret_cast<thps12::missions::GapCount>(base + rva("GapSystem_GetGapCompletionCount")),
         reinterpret_cast<thps12::missions::SaveReady>(base + rva("PlayerProfile_CanSave")));
-    thps12::tricks::initialize(names.get(), base + 0x3ce0c00, base, profile, original_event, note);
-    thps12::parks::initialize(names.get(), base + 0x3ce0c00, profile,
+    thps12::tricks::initialize(names.get(), objects, base, profile, original_event, note);
+    thps12::parks::initialize(names.get(), objects, profile,
                               reinterpret_cast<void (*)(void *)>(base + rva("Memory_Free")), note);
-    thps12::stats::initialize(names.get(), base + 0x3ce0c00, profile, original_event, note);
+    thps12::stats::initialize(names.get(), objects, profile, original_event, note);
     thps12::filler::initialize(
-        names.get(), base + 0x3ce0c00, profile, original_event, note,
+        names.get(), objects, profile, original_event, note,
         reinterpret_cast<thps12::filler::SubState>(base + rva("SubGameMode_GetTimerState")));
     thps12::skaters::initialize(
-        names.get(), base + 0x3ce0c00, profile, original_event, note,
+        names.get(), objects, profile, original_event, note,
         reinterpret_cast<thps12::skaters::SaveReady>(base + rva("PlayerProfile_CanSave")),
         reinterpret_cast<thps12::skaters::ApplyPiece>(base + rva("SkaterSystem_MakeAppliedPiece")),
         reinterpret_cast<void (*)(void *)>(base + rva("Memory_Free")));
     thps12::commerce::initialize(
-        names.get(), base + 0x3ce0c00, profile, original_event, note,
+        names.get(), objects, profile, original_event, note,
         reinterpret_cast<thps12::commerce::SaveReady>(base + rva("PlayerProfile_CanSave")),
         reinterpret_cast<void (*)(void *)>(base + rva("Memory_Free")));
     if (!thps12::console::install_gamepad_hook())

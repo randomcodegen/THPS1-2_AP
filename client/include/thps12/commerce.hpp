@@ -11,6 +11,7 @@ using Award = int (*)(void *, void *);
 using Count = int (*)(void *, void *);
 using Limit = bool (*)(void *, void *);
 using Update = bool (*)(void *, void *, void *);
+using EpicUpdate = bool (*)(void *, void *, void *, void *);
 using Availability = bool (*)(void *, void *, std::uint8_t *);
 using Purchase = bool (*)(void *, void *);
 using SaveReady = bool (*)(void *);
@@ -29,6 +30,7 @@ int count(void *, void *, Count);
 bool at_limit(void *, void *, Limit);
 bool has_open_requirements(void *, void *, Limit);
 bool update(void *, void *, void *, Update);
+bool update_epic(void *, void *, void *, void *, EpicUpdate);
 bool availability(void *, void *, std::uint8_t *, Availability);
 bool purchase(void *, void *, Purchase);
 } // namespace thps12::commerce

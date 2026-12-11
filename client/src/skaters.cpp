@@ -74,6 +74,7 @@ Address stat_skater = 0;
 int stat_skater_index = -1;
 std::optional<StatValues> pending_stats;
 std::string wanted;
+bool listing_special_tags = false;
 std::chrono::steady_clock::time_point previous{};
 
 using unreal::live;
@@ -949,9 +950,17 @@ bool available(void *object, void *context, Query original) {
   if (active && thps12_ap_ready()) {
     const auto tag = info_tag(object);
     if (known(tag))
-      return tag == wanted;
+      return tag == wanted || (listing_special_tags && original(object, context));
   }
   return original(object, context);
+}
+
+// The special trick list offers other skaters' signature specials only while they are available.
+void *special_tags(void *skater_system, void *out, TagList original) {
+  listing_special_tags = true;
+  auto *result = original(skater_system, out);
+  listing_special_tags = false;
+  return result;
 }
 
 void select(void *object, int player, const std::uint64_t *tag, Select original) {

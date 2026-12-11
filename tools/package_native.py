@@ -37,7 +37,7 @@ def snapshot_apcpp(source, dll, output):
         temporary.unlink(missing_ok=True)
 
 
-def package():
+def package(destination=ROOT / "dist"):
     pin = json.loads((ROOT / "client/ue4ss/dependency.json").read_text())
     apcpp_build = ROOT / "build/ue4ss/APCpp"
     apcpp_dll = apcpp_build / "Release/APCpp.dll"
@@ -76,7 +76,7 @@ def package():
                 "zlib": "zlib/LICENSE",
             }.items()
         }
-    output = ROOT / "dist/ue4ss"
+    output = destination / "ue4ss"
     output.mkdir(parents=True, exist_ok=True)
     (output / "thps12-ap-licenses/ViceCityConsole.txt").unlink(missing_ok=True)
     files = {}
@@ -106,12 +106,15 @@ def package():
         "exe_sha256": json.loads(
             (ROOT / "client/profiles/steam_12545762.json").read_text()
         )["exe_sha256"],
+        "epic_exe_sha256": json.loads(
+            (ROOT / "client/profiles/epic_1_1_3416770.json").read_text()
+        )["exe_sha256"],
     }
     manifest["loader"] = "ue4ss"
     (output / "thps12-ap-install.json").write_text(
         json.dumps(manifest, indent=2), encoding="utf-8"
     )
-    archive = ROOT / "dist/thps12-ue4ss.zip"
+    archive = destination / "thps12-ue4ss.zip"
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as file:
         for name in [*files, "thps12-ap-install.json"]:
             file.write(output / name, name)
@@ -124,8 +127,9 @@ def package():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot-apcpp", metavar=("SOURCE", "DLL", "ARCHIVE"), nargs=3, type=Path)
+    parser.add_argument("--output-dir", default=ROOT / "dist", type=Path)
     args = parser.parse_args()
     if args.snapshot_apcpp:
         snapshot_apcpp(*args.snapshot_apcpp)
     else:
-        package()
+        package(args.output_dir)

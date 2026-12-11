@@ -389,8 +389,6 @@ bool Runtime::complete(Id location) {
     if (journal_)
       saved_progress_ = state_.progress_revision();
     invalidate_view();
-    if (state_.has_location(location))
-      message("Location completed: " + std::to_string(location));
   }
   return accepted;
 }

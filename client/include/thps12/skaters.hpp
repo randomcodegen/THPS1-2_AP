@@ -20,6 +20,8 @@ bool matches_native_tag(std::uint64_t);
 using DefaultStat = std::uint8_t (*)(void *, std::uint8_t);
 std::uint8_t default_stat(void *, std::uint8_t, DefaultStat);
 bool available(void *, void *, Query);
+using TagList = void *(*)(void *, void *);
+void *special_tags(void *, void *, TagList);
 void select(void *, int, const std::uint64_t *, Select);
 void set_style(void *, void *, std::uint8_t, SetStyle);
 void filter_custom_slots(std::uintptr_t frame, void *result);

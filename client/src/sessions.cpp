@@ -13,16 +13,27 @@ namespace thps12::sessions {
 namespace {
 std::filesystem::path save_parent;
 std::string loaded_suffix, prepared_identity, message;
+Store loaded_store = Store::Steam;
+
+std::string_view prefix(Store store) {
+  return store == Store::Epic ? "ArchipelagoEpic" : "Archipelago";
+}
+
+std::string bootstrap_suffix(Store store) {
+  return std::string(prefix(store)) + "Test";
+}
 } // namespace
 
-bool valid_suffix(const std::string &suffix) {
-  return suffix == "ArchipelagoTest" ||
-         (suffix.size() == 76 && suffix.rfind("Archipelago_", 0) == 0 &&
-          std::all_of(suffix.begin() + 12, suffix.end(),
+bool valid_suffix(const std::string &suffix, Store store) {
+  const auto label = prefix(store);
+  return suffix == bootstrap_suffix(store) ||
+         (suffix.size() == label.size() + 65 && suffix.compare(0, label.size(), label) == 0 &&
+          suffix[label.size()] == '_' &&
+          std::all_of(suffix.begin() + label.size() + 1, suffix.end(),
                       [](char c) { return (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'); }));
 }
 
-std::string suffix_for(const std::string &identity) {
+std::string suffix_for(const std::string &identity, Store store) {
   if (identity.empty() || identity.size() > 1024)
     throw std::runtime_error("Invalid AP session identity");
   BCRYPT_ALG_HANDLE algorithm = nullptr;
@@ -36,14 +47,15 @@ std::string suffix_for(const std::string &identity) {
   if (status < 0)
     throw std::runtime_error("Cannot hash AP session");
   std::ostringstream result;
-  result << "Archipelago_";
+  result << prefix(store) << '_';
   for (auto byte : hash)
     result << std::hex << std::setfill('0') << std::setw(2) << static_cast<unsigned>(byte);
   return result.str();
 }
 
-std::string preferred_suffix(const std::filesystem::path &parent) {
-  const auto bootstrap = parent / "Saved_ArchipelagoTest" / "Archipelago";
+std::string preferred_suffix(const std::filesystem::path &parent, Store store) {
+  const auto suffix_for_setup = bootstrap_suffix(store);
+  const auto bootstrap = parent / ("Saved_" + suffix_for_setup) / "Archipelago";
   std::ifstream selector(bootstrap / "native-session.json", std::ios::binary);
   try {
     char buffer[4096];
@@ -51,20 +63,22 @@ std::string preferred_suffix(const std::filesystem::path &parent) {
     if (selector.eof() && selector.gcount()) {
       const auto selected = thps12::parse_json(std::string(buffer, static_cast<size_t>(selector.gcount())));
       const auto suffix = selected["suffix"].asString();
-      if (selected["schema"].asInt() == 1 && suffix == suffix_for(selected["identity"].asString()))
+      if (selected["schema"].asInt() == 1 &&
+          suffix == suffix_for(selected["identity"].asString(), store))
         return suffix;
     }
   } catch (const std::exception &) {
     // a stale selector can be recovered from the bootstrap profile
   }
-  return "ArchipelagoTest";
+  return suffix_for_setup;
 }
 
-void initialize(const std::filesystem::path &parent, const std::string &suffix) {
-  if (!parent.is_absolute() || !valid_suffix(suffix))
+void initialize(const std::filesystem::path &parent, const std::string &suffix, Store store) {
+  if (!parent.is_absolute() || !valid_suffix(suffix, store))
     throw std::runtime_error("Invalid AP save root/suffix");
   save_parent = parent;
   loaded_suffix = suffix;
+  loaded_store = store;
   prepared_identity.clear();
   message.clear();
 }
@@ -73,11 +87,11 @@ bool tick() {
   if (!thps12_ap_ready())
     return false;
   const std::string identity = thps12_ap_identity();
-  const auto suffix = suffix_for(identity);
+  const auto suffix = suffix_for(identity, loaded_store);
   if (identity != prepared_identity) {
     const auto current = save_parent / ("Saved_" + loaded_suffix) / "Archipelago";
     const auto target = save_parent / ("Saved_" + suffix) / "Archipelago";
-    const auto shared = save_parent / "Saved_ArchipelagoTest" / "Archipelago";
+    const auto shared = save_parent / ("Saved_" + bootstrap_suffix(loaded_store)) / "Archipelago";
     std::filesystem::create_directories(target);
     std::filesystem::create_directories(shared);
     if (current != target && std::filesystem::exists(current / "console.ini"))
@@ -105,7 +119,9 @@ bool tick() {
     message.clear();
     return true;
   }
-  message = "AP seed profile prepared. Close the game and press Play in Steam to load it.";
+  message = loaded_store == Store::Epic
+                ? "AP seed profile prepared. Close the game and relaunch it from Epic Games Launcher."
+                : "AP seed profile prepared. Close the game and press Play in Steam to load it.";
   thps12_ap_stop();
   return false;
 }

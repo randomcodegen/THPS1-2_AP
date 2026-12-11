@@ -68,6 +68,7 @@ GapRecord restore_gap = nullptr;
 GapCount native_gap_count = nullptr;
 SaveReady native_save_ready = nullptr;
 Address gap_system_function = 0, player_controller_function = 0, player_profile_function = 0;
+unsigned saved_game_offset = 0;
 bool gap_progress_properties_valid = false;
 
 struct GapProgress {
@@ -374,7 +375,7 @@ void reconcile_gaps() {
       unreal::read<Address>(player_profile.result + 0x20) != player ||
       !native_save_ready(reinterpret_cast<void *>(player_profile.result)))
     return;
-  const auto saved_game = unreal::read<Address>(player_profile.result + 0x350);
+  const auto saved_game = unreal::read<Address>(player_profile.result + saved_game_offset);
   if (!unreal::live(saved_game) ||
       !names->is_a(saved_game, "AlcatrazSaveGame"))
     return;
@@ -702,11 +703,13 @@ void resolve_targets() {
     if (matched)
       *entry.second = fn;
   }
-  gap_progress_properties_valid = true;
+  constexpr auto saved_game_path = "/Script/Base.AlcatrazPlayerProfile.SavedGame";
+  saved_game_offset = profile["career_properties"][saved_game_path]["offset"].asUInt();
+  gap_progress_properties_valid = saved_game_offset != 0;
   for (auto entry :
        {std::pair<const char *, unsigned>{"/Script/Engine.Controller.PlayerState", 0x220},
         {"/Script/Engine.PlayerController.Player", 0x290},
-        {"/Script/Base.AlcatrazPlayerProfile.SavedGame", 0x350}}) {
+        {saved_game_path, saved_game_offset}}) {
     const auto field = names->find(objects, entry.first);
     gap_progress_properties_valid &= field &&
                                      unreal::read<std::uint32_t>(field + 0x44) == entry.second &&

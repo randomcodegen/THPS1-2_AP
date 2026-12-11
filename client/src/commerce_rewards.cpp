@@ -235,7 +235,8 @@ void grant_variable(void *object, void *context, std::uint8_t *result, Grant ori
   original(object, context, result);
 }
 
-bool update(void *system, void *object, void *context, Update original) {
+template <typename Invoke>
+static bool observe_challenge_update(void *system, void *object, Invoke invoke) {
   const auto address = reinterpret_cast<Address>(object);
   const auto result = [&] {
     struct CashScope {
@@ -251,7 +252,7 @@ bool update(void *system, void *object, void *context, Update original) {
           cash_scope = &cash->second;
       }
     }
-    return original(system, object, context);
+    return invoke();
   }();
   if (!session || delivering || !verified || missions::restoring())
     return result;
@@ -280,6 +281,15 @@ bool update(void *system, void *object, void *context, Update original) {
   if (complete.result)
     candidates.insert(it->second.id);
   return result;
+}
+
+bool update(void *system, void *object, void *context, Update original) {
+  return observe_challenge_update(system, object, [&] { return original(system, object, context); });
+}
+
+bool update_epic(void *system, void *object, void *context, void *extra, EpicUpdate original) {
+  return observe_challenge_update(system, object,
+                                  [&] { return original(system, object, context, extra); });
 }
 
 bool availability(void *context, void *rewards, std::uint8_t *status, Availability original) {

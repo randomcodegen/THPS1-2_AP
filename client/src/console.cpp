@@ -817,12 +817,14 @@ void skip_boot_setup(std::uintptr_t object, std::uintptr_t function, std::uintpt
     if (!locals || unreal::read<std::int32_t>(locals) != rule["entry"].asInt())
       return;
   }
+  const auto &boot_property = profile["boot_setup_property"];
+  const auto offset = boot_property["offset"].asUInt();
   if (!boot_property_valid) {
-    const auto property = names->find(objects, profile["boot_setup_property"]["path"].asString());
+    const auto property = names->find(objects, boot_property["path"].asString());
     boot_property_valid =
-        property &&
+        offset && property &&
         names->object_name(unreal::read<std::uintptr_t>(property + 16)) == "ArrayProperty" &&
-        unreal::read<std::uint32_t>(property + 0x44) == 0x398 &&
+        unreal::read<std::uint32_t>(property + 0x44) == offset &&
         unreal::read<std::int32_t>(property + 0x34) == 16;
   }
   if (!boot_property_valid)
@@ -833,7 +835,7 @@ void skip_boot_setup(std::uintptr_t object, std::uintptr_t function, std::uintpt
     int count, capacity;
   } list{};
 
-  if (!unreal::copy(object + 0x398, &list, sizeof list) || list.count <= 0 ||
+  if (!unreal::copy(object + offset, &list, sizeof list) || list.count <= 0 ||
       list.count > list.capacity || list.capacity > 64)
     return;
   std::array<std::uintptr_t, 64> classes{}, kept{};
@@ -852,7 +854,7 @@ void skip_boot_setup(std::uintptr_t object, std::uintptr_t function, std::uintpt
   }
   // remove repeated setup screens
   if (count != list.count &&
-      write_boot_list(object + 0x398, list.data, kept.data(), list.count, count) && diagnostic)
+      write_boot_list(object + offset, list.data, kept.data(), list.count, count) && diagnostic)
     diagnostic("boot_setup_skipped", std::to_string(list.count - count));
 }
 
@@ -1132,7 +1134,7 @@ bool draw(std::uintptr_t canvas) {
   const auto columns = static_cast<std::size_t>(
       std::max(24, static_cast<int>(static_cast<float>(width) / (11 * scale)) - 5));
   const bool restart_required = enabled() && !sessions::notice().empty();
-  constexpr auto restart_caption = L"AP save ready. Restart the game from Steam.";
+  constexpr auto restart_caption = L"AP save ready. Relaunch the game from your launcher.";
   static std::map<std::wstring, float> glyph_widths;
   static float measured_scale = 0;
   if (measured_scale != scale || glyph_widths.size() > 4096) {

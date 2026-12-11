@@ -337,6 +337,11 @@
       "prefix_size": 16,
       "prefix_sha256": "682307cd07ee66fe4ca514ab609e6233e92c82ccab5ff244ce465a6dac5ff190"
     },
+    "SkaterSystem_GetAvailableSkaterTags": {
+      "rva": "0x816400",
+      "prefix_size": 24,
+      "prefix_sha256": "885e726c1b6a08609bb45202d313586b77ac7a865f58a82eaf31eac1f280a0c0"
+    },
     "CustomSkaterInfo_SetStyle": {
       "rva": "0x841d10",
       "prefix_size": 16,
@@ -7521,6 +7526,10 @@
   "career_properties": {
     "/Script/Engine.World.GameState": {
       "offset": 304,
+      "size": 8
+    },
+    "/Script/Base.AlcatrazPlayerProfile.SavedGame": {
+      "offset": 848,
       "size": 8
     }
   },

@@ -1,6 +1,7 @@
 # THPS1+2 Archipelago
 
-An Archipelago world and in-game client for the Steam release of Tony Hawk's Pro Skater 1 + 2.  
+An Archipelago world and in-game client for Tony Hawk's Pro Skater 1 + 2 on PC.
+
 Shuffles park access, mission unlocks and trick categories with optional gaps, stat points, VV symbols, challenges and Skate Shop checks.  
 The Windows client runs inside the game through UE4SS and uses APCpp to connect to the Archipelago server.
 
@@ -25,10 +26,10 @@ You can also copy the `.apworld` file directly into `C:\ProgramData\Archipelago\
 3. To host online, upload that ZIP on the [Archipelago Host Game page](https://archipelago.gg/uploads), select **Create Room**, and share the room link.  
 To self-host, open `ArchipelagoServer.exe`, select the ZIP, and leave the server window open.
 
-## Install the Steam client and connect
+## Install the client and connect
 
 With THPS1+2 closed, extract `thps12-ue4ss.zip` into the game's `Base/Binaries/Win64` directory next to `THPS12.exe`.  
-With the Archipelago room running, press **Play** in Steam.
+With the Archipelago room running, launch the game from Steam or Epic Games Launcher.
 
 Archipelago tries the last server and slot before starting the game.  
 If it needs connection settings or the attempt fails, the game holds at the startup intermission with the F10 console open in an isolated AP profile.  
@@ -41,12 +42,31 @@ In F10, set the address and your exact slot name, then connect. Use `/password <
 ```
 
 The title screen appears once the current profile synchronizes.  
-If a connection at startup selects a different save, THPS1+2 closes and relaunches through Steam to open it.
+If a connection at startup selects a different save, the Windows Steam client closes and relaunches through Steam to open it.
 
 Use `/port 38331` to update just the port in the saved server address, then run `/connect` to use it.
 
 To play a regular career, use `--disable-ue4ss` in the game's Steam Launch Options.  
-`Launch Archipelago.cmd` is available for troubleshooting startup.
+`Launch Archipelago.cmd` is available for troubleshooting startup on Windows with Steam.
+
+### Epic Games Store
+
+Use the same client ZIP and extract it into `Base/Binaries/Win64` next to the `THPS12.exe`.
+
+### Steam on Linux and Steam Deck
+
+Extract the same client ZIP next to `THPS12.exe`. In the game's Steam properties,
+enable Proton under **Compatibility** and add the DLL override in **Launch Options**.
+
+```sh
+WINEDLLOVERRIDES="dwmapi=n,b" %command%
+```
+
+The override loads the bundled UE4SS proxy under Wine. [UE4SS Proton discussion](https://github.com/UE4SS-RE/RE-UE4SS/issues/1189)
+
+Press **Play** and use F10 to connect if prompted.  
+When the console says **AP save ready**, close the game, wait for Steam to show **Play**, then open it again to load the prepared save.  
+For a password-protected room, enter the password again in F10 after relaunching.
 
 
 # For Developers
@@ -66,7 +86,7 @@ Edit [challenge_logic.json](worlds/thps12/challenge_logic.json) for challenge ru
 Repackage the world and generate a new seed to apply edits.  
 Update the APWorld and client together and generate a new seed before connecting with the current client or tracker.
 
-## Build the Steam client
+## Build the client
 
 Use 64-bit Windows, Git, Python 3.12 on your PATH, CMake 3.24 or later, and Visual Studio
 2022 with the Desktop development with C++ workload and a Windows SDK.  
@@ -112,6 +132,8 @@ cmake --build build/ue4ss --config Release --parallel 4
 python tools/package_native.py
 ```
 
-CMake verifies the UE4SS revision and creates its import library from the pinned runtime.  
+CMake applies the Wine root-certificate fix to APCpp's bundled IXWebSocket, verifies the
+UE4SS revision, and creates its import library from the pinned runtime.
+
 The packager produces `dist/thps12-ue4ss.zip` with the client, loader, launcher and bundled dependency licenses.  
 See [dependency sources](docs/SOURCES.md).
