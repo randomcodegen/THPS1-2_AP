@@ -264,12 +264,8 @@ void Runtime::tick() {
             ++shop_revision_;
         }
         if (cmd == "Connected" && state_.online()) {
-          Json::Value identity(Json::arrayValue);
-          identity.append(server_);
-          identity.append(state_.identity());
-          Json::StreamWriterBuilder writer;
-          writer["indentation"] = "";
-          session_identity_ = Json::writeString(writer, identity);
+          // seed, team and slot
+          session_identity_ = state_.identity();
           AP_RequestSync();
         }
       }

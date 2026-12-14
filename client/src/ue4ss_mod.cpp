@@ -11,7 +11,7 @@ class ArchipelagoMod final : public RC::CppUserModBase {
 public:
   ArchipelagoMod() {
     ModName = STR("THPS12 Archipelago");
-    ModVersion = STR("1.0.1");
+    ModVersion = STR("1.0.2");
     ModDescription = STR("Native Archipelago client for THPS1+2 on Steam and Epic");
     ModAuthors = STR("THPS12 AP contributors");
     bootstrap_adapter();
