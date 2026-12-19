@@ -259,8 +259,6 @@ class THPS12World(World):
         selected_challenges = set()
         for option_name, categories in CHALLENGE_CATEGORIES.items():
             option = getattr(self.options, option_name)
-            option.verify_keys()
-            option.verify_values()
             for category, ids in categories.items():
                 if option.value.get(category):
                     selected_challenges.update(ids)
